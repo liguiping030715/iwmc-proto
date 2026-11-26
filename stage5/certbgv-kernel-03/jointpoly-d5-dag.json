@@ -1,0 +1,27 @@
+{
+  "K": 10,
+  "ctct_multiplications": 30,
+  "depth": 5,
+  "nodes": [
+    "V_lazy",
+    "L",
+    "x",
+    "y",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "y2",
+    "y3",
+    "y4",
+    "y5",
+    "y6"
+  ],
+  "p": 193,
+  "planned_lazy_effective_relinearizations": 21,
+  "source": "stage5/jointpoly-d5/e0/source/e0_jointpoly.cpp",
+  "status": "PASS"
+}

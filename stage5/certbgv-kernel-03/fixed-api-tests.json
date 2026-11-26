@@ -1,0 +1,11 @@
+{
+  "reason": "not implemented after Fixed-Q budget became vacuous",
+  "remaining_api": [
+    "factorAlignFixed",
+    "modDownFixed",
+    "relinearizeFixed",
+    "weightedTotalsLazyFixed"
+  ],
+  "status": "PARTIAL",
+  "tensorFixed": "PASS from Kernel-01"
+}

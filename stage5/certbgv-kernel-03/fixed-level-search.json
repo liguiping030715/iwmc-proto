@@ -1,0 +1,5 @@
+{
+  "fixed_q_first_failure": "x4",
+  "reason": "A valid Fixed-Level recurrence requires certified all-input scaleDownToSet rounding for each chosen Q->Qprime transition. Kernel-02 certified only the two-part candidate at the top Q, so extrapolating it to arbitrary levels would be unsound.",
+  "status": "UNVERIFIED"
+}
