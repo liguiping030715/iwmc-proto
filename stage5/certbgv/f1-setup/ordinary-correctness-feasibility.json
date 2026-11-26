@@ -1,0 +1,6 @@
+{
+  "status": "UNVERIFIED",
+  "conditional_generic_envelope": "VACUOUS",
+  "counterexample_found": false,
+  "reason": "E0 correctness confirms finite cases only; F1 lacks a certified sampler/embedding and sharp conversion certificate needed for a positive adversarial witness range."
+}

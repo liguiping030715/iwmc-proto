@@ -1,0 +1,26 @@
+{
+  "frozen_weights": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "K": 10,
+  "W": 40,
+  "Vmin": 20,
+  "a": 3,
+  "b": 4,
+  "bW": 160,
+  "enumerated_labels": 59049,
+  "reachable_joint_states": 66,
+  "reachable_S_values": 38,
+  "expected_task_states": 861,
+  "expected_task_scores": 158,
+  "gate_A": "FAIL_SPEC_MISMATCH"
+}

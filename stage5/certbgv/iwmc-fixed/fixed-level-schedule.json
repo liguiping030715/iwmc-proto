@@ -1,0 +1,5 @@
+{
+  "required": "explicit node-to-IndexSet map enforced below Ctxt::multLowLvl",
+  "status": "UNVERIFIED",
+  "stock_backend": "does not expose such an API; invokes metadata-dependent prime selection."
+}

@@ -1,0 +1,2 @@
+# Actual flooding distribution
+P2.3 diagnostic source lines 228–239 samples every coefficient independently as `RandomBnd(2B+1)-B`, hence exactly uniform on integers [-B,B], conditional on the NTL RNG semantics. B_sm=2^sm_bits is a coefficient half-width, not a Gaussian standard deviation, l2 bound, or HElib noiseBound. Each share adds t_out*e_j. This is an isolated diagnostic harness, not an authenticated production VDec sampler.

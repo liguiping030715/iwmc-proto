@@ -1,0 +1,12 @@
+{
+  "blocking_gap": "No source proof covers all legal inputs for prime-set, intFactor, mod-up/down and rounding behavior; Q_out excluding transient special primes is not certified.",
+  "fixed_schedule_status": "UNPROVED",
+  "observed_run": {
+    "bitCapacity": 160,
+    "centered_phase_bits": 254,
+    "intFactor": 43,
+    "prime_set": "[6,7,8,9,10,11,12,13]",
+    "reported_log2Q_including_present_primes": 422.994
+  },
+  "status": "TRACE-EXACT-ONLY"
+}

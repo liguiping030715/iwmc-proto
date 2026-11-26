@@ -1,0 +1,9 @@
+{
+  "precise_missing_terms": [
+    "B_r,B_e0,B_e1 under a defined client certificate",
+    "explicit fixed normal-prime schedule",
+    "per-call exact rounding bounds",
+    "Q_out without specials"
+  ],
+  "status": "UNINSTANTIATED"
+}

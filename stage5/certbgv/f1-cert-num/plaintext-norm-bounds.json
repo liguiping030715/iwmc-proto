@@ -1,0 +1,10 @@
+{
+  "N": 16384,
+  "blocking_gap": "The HElib slot encoder/lift has not yet been proved equal to this representative for every candidate ZKP-legal witness. This bound is not substituted into A_out.",
+  "centered_coefficient_bound": 96,
+  "conditional_bound": "96*N = 1572864",
+  "conditional_log2_bound": 20.584962500721158,
+  "p": 193,
+  "status": "CONDITIONAL-REPRESENTATION-BOUND",
+  "theorem": "If the actual plaintext lift is a centered powerful-basis representative with coefficients in [-96,96], ||m||_can <= sum |m_j| <= 96N."
+}

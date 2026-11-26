@@ -1,0 +1,5 @@
+node,bound,status
+input,fresh 2^40.56 conditional,conditional
+square/relinearize,missing evaluation-key/rounding bound,unverified
+MSB divideByP chain,missing recurrence,unverified
+output,2^96 instance envelope only,unverified

@@ -1,0 +1,11 @@
+{
+  "status": "VACUOUS-CONDITIONAL-ENVELOPE",
+  "Q_out_log2_observed": 422.994,
+  "p": 193,
+  "semantic_condition": "p*C_dec(intFactor)*E_out < Q_out/2",
+  "necessary_log2_Eout_plus_Cdec": 414.4015429627319,
+  "canonical_inverse_log2_bound": 344071.0,
+  "maximum_fresh_phase_norm": "No positive certified numerical value follows after the generic conversion; any claimed value would require sharper authenticated ring/encoding/rounding constants.",
+  "witness_range": "UNVERIFIED; therefore no claim that the range contains the honest encryption distribution.",
+  "setup_sensitivity": "All epsilon targets inherit the unverified setup-tail certificate."
+}

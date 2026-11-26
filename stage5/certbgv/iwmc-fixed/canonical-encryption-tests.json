@@ -1,0 +1,10 @@
+{
+  "cases": 70,
+  "m": 21845,
+  "max_standard_power_coefficient_observed": 96,
+  "p": 193,
+  "round_trip_pass": 70,
+  "scope": "implementation check only; not a universal powerful-basis coefficient proof",
+  "slots": 1024,
+  "status": "PASS"
+}

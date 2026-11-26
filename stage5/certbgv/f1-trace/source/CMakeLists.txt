@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(iwmc_f1_cert LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(helib CONFIG REQUIRED)
+add_executable(exact_trace exact_trace.cpp)
+target_link_libraries(exact_trace PRIVATE helib)
+target_compile_options(exact_trace PRIVATE -O2 -Wall -Wextra)

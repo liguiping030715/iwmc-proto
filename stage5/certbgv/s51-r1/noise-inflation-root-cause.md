@@ -1,0 +1,1 @@
+The decisive unclosed terms are repeated multiplication/relinearization and divideByP/modulus-switch rounding in the MSB chains. HElib noiseBound and finite traces are not adversarial deterministic certificates.

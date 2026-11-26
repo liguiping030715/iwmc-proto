@@ -1,0 +1,9 @@
+{
+  "status": "UNVERIFIED",
+  "routes": {
+    "A": "blocked: no non-vacuous output bound",
+    "B": "parameterized only; requires output F",
+    "C": "unverified public certificate",
+    "D": "candidate only; any Q/ring change requires HE-security and Gate revalidation"
+  }
+}

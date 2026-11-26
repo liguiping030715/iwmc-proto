@@ -1,0 +1,6 @@
+{
+  "fresh_noise": "2^40.56 conditional",
+  "output_noise": "UNVERIFIED",
+  "empirical_envelope_bits": 96,
+  "reason": "universal deterministic bound is vacuous in frozen P2 theorem"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "CONDITIONAL-ONLY",
+  "G_setup": "||s||can<=B_sk AND ||e_pk||can<=B_pk AND max over 105 key-switch RLWE errors ||e_j||can<=B_evk",
+  "nominal_sampler_bounds": {
+    "B_sk": 281.9497541124287,
+    "B_gauss_before_p": 217760.33487653325,
+    "log2_B_sk": 8.139294274556354,
+    "log2_B_gauss": 17.73238166500057
+  },
+  "union_objects": {
+    "secret_keys": 1,
+    "public_key_errors": 1,
+    "key_switch_matrices": 35,
+    "columns_per_matrix": 3,
+    "key_switch_errors": 105,
+    "minimum_total": 107
+  },
+  "epsilon_setup": {
+    "2^-40": "UNVERIFIED",
+    "2^-64": "UNVERIFIED",
+    "2^-80": "UNVERIFIED",
+    "2^-128": "UNVERIFIED"
+  },
+  "reason": "floating embeddingLargestCoeff acceptance has no certified numerical-error or distribution/tail proof in the frozen evidence"
+}

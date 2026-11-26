@@ -1,0 +1,68 @@
+{
+  "condition": "F_Setup-hybrid under the explicit source-embedded T_16 rejection policy; not a distributional proof for stock HElib setup.",
+  "counts": {
+    "evaluation_key_errors": 3,
+    "public_key_error": 1,
+    "secret_key": 1
+  },
+  "records": [
+    {
+      "accepted": true,
+      "bound_bits": 12,
+      "criterion": "T_16 <= B^32",
+      "predeclared_bound": "2^12",
+      "tag": "secret_key",
+      "trace_bits": 260,
+      "trace_implied_power2_bound": "2^9",
+      "trace_order": 16,
+      "trace_value": "REDACTED"
+    },
+    {
+      "accepted": true,
+      "bound_bits": 20,
+      "criterion": "T_16 <= B^32",
+      "predeclared_bound": "2^20",
+      "tag": "RLWE_error",
+      "trace_bits": 568,
+      "trace_implied_power2_bound": "2^18",
+      "trace_order": 16,
+      "trace_value": "REDACTED"
+    },
+    {
+      "accepted": true,
+      "bound_bits": 20,
+      "criterion": "T_16 <= B^32",
+      "predeclared_bound": "2^20",
+      "tag": "RLWE_error",
+      "trace_bits": 569,
+      "trace_implied_power2_bound": "2^18",
+      "trace_order": 16,
+      "trace_value": "REDACTED"
+    },
+    {
+      "accepted": true,
+      "bound_bits": 20,
+      "criterion": "T_16 <= B^32",
+      "predeclared_bound": "2^20",
+      "tag": "RLWE_error",
+      "trace_bits": 565,
+      "trace_implied_power2_bound": "2^18",
+      "trace_order": 16,
+      "trace_value": "REDACTED"
+    },
+    {
+      "accepted": true,
+      "bound_bits": 20,
+      "criterion": "T_16 <= B^32",
+      "predeclared_bound": "2^20",
+      "tag": "RLWE_error",
+      "trace_bits": 566,
+      "trace_implied_power2_bound": "2^18",
+      "trace_order": 16,
+      "trace_value": "REDACTED"
+    }
+  ],
+  "setup_failure_probability": "UNQUANTIFIED: frozen bounded samplers use floating embedding checks and no finite-precision tail theorem is supplied.",
+  "status": "CERTIFIED-CONDITIONAL",
+  "trace_redaction": "Raw secret-key and RLWE-error trace integers were removed before publication. Only tags, bit lengths, predeclared bounds, criteria, and acceptance flags are retained."
+}

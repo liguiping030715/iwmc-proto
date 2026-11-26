@@ -1,0 +1,4 @@
+{
+  "status": "NOT_CONSTRUCTED",
+  "reason": "Gate A failed before a correct polynomial/DAG target was established."
+}

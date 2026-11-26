@@ -1,0 +1,22 @@
+{
+  "candidate_witness_set": "not bound to p=193 ZKP; no Gate 1 applicability claim",
+  "certified_setup_constants": {
+    "B_evalkey_error": "2^20",
+    "B_pk_error": "2^20",
+    "B_sk": "2^12"
+  },
+  "criterion": "3*A_out < Q_out/2",
+  "observed_only": {
+    "bitCapacity": 160,
+    "centered_phase_bits": 254,
+    "intFactor": 43,
+    "prime_set": "[6,7,8,9,10,11,12,13]",
+    "reported_log2Q_including_present_primes": 422.994
+  },
+  "precise_gaps": [
+    "universal actual slot-lift canonical norm",
+    "fixed all-input prime-set/intFactor/mod-down schedule",
+    "final Q_out excluding special primes and rounding recurrence"
+  ],
+  "status": "UNINSTANTIATED"
+}

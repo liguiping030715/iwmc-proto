@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(iwmc_f1_num LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(helib CONFIG REQUIRED)
+add_executable(num_min num_min.cpp keys_num.cpp)
+target_include_directories(num_min BEFORE PRIVATE ../local_include /home/liguiping/iwmc-helib-v2.3.0/src /home/liguiping/iwmc-helib-v2.3.0/dependencies/json)
+target_link_libraries(num_min PRIVATE helib)
+target_compile_options(num_min PRIVATE -O2 -Wall -Wextra)

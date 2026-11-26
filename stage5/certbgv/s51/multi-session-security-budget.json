@@ -1,0 +1,10 @@
+{
+  "status": "UNVERIFIED",
+  "sessions": [
+    1,
+    100,
+    1000,
+    10000
+  ],
+  "reason": "missing single-session statistical-distance bound"
+}

@@ -1,0 +1,1 @@
+UNVERIFIED. A public ciphertext/evaluation-key-only bound still needs secret-key and evaluation-key norm theorems and exact key-switch/modulus-switch bounds. No such certificate is constructed from the frozen evidence.

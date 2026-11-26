@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(iwmc_fixed_encoding LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(helib CONFIG REQUIRED)
+add_executable(fixed_encoding_probe fixed_encoding_probe.cpp)
+target_link_libraries(fixed_encoding_probe PRIVATE helib)
+target_compile_options(fixed_encoding_probe PRIVATE -O2 -Wall -Wextra)

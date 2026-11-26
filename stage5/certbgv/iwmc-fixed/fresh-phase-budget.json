@@ -1,0 +1,15 @@
+{
+  "certified_terms": {
+    "B_pk": "2^20",
+    "B_sk": "2^12",
+    "M_star_can_inf_max": 1572864
+  },
+  "formula": "A_fresh <= 1572864 + 193*(B_r*2^20 + B_e0 + 2^12*B_e1)",
+  "missing_terms": [
+    "B_r",
+    "B_e0",
+    "B_e1"
+  ],
+  "reason": "Only setup sampling, not each client encryption witness, received an exact Trace certificate.",
+  "status": "PARTIALLY-INSTANTIATED"
+}

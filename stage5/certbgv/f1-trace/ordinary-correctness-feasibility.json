@@ -1,0 +1,11 @@
+{
+  "BASIS-CONVERSION": "PROVED",
+  "TRACE-CERTIFICATE": "IMPLEMENTED",
+  "SETUP": "CERTIFIED-CONDITIONAL",
+  "OUTPUT-PHASE": "UNVERIFIED",
+  "ORDINARY-CORRECTNESS": "UNVERIFIED",
+  "final_Q_note": "Observed 422.994-bit primeSet [6..13] includes the two special primes because the E0 harness traces immediately after relinearization; production correctness must use the final cleaned/decryption prime set of its fixed schedule.",
+  "kappa_final_decryption": 3,
+  "inequality": "3*A_out < Q_out/2",
+  "why_not_instantiated": "No certified record of every actual historical setup error, public encoding norm, digit bound and exact mod-down rounding contribution exists. Trace-certified diagnostic candidates do not fill those historical values."
+}

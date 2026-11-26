@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "path": "/home/liguiping/iwmc-stage4-p18-gate1/GATE1-INPUT-ZKP-VERDICT-v3.md",
+      "sha256": "4916ca442f9a070f21fa506bac6077ccdc786f2ac47ad1550edfcc66250bb0f9"
+    },
+    {
+      "path": "/home/liguiping/iwmc-stage4-p18-gate1/gate1-v3-cross-audit.json",
+      "sha256": "437d18e90ddbb027dfc0e899801842df243668fab58337fd9b089fac9a8c0232"
+    },
+    {
+      "path": "/home/liguiping/iwmc-stage4-p2-v4/threshold-smudging-demo.json",
+      "sha256": "bd1fb8c1640de29fc65b32f90aa74a411dded5fdb6564c226e4388f74d18dd90"
+    },
+    {
+      "path": "/home/liguiping/iwmc-stage4-p2/theorem-bct-prov.md",
+      "sha256": "b10dd16f5ab1a9662cc761bd16243c45bf0a9c995b58d6c2b3d34a974e26a0d1"
+    },
+    {
+      "path": "/mnt/c/Users/liguiping/Documents/ChatGPT/fedan/iwmc_proto/iwmc_he_core.hpp",
+      "sha256": "aefc898d64460eea48f0e7d470f8834704c9a639119725347dd11dd65b575872"
+    },
+    {
+      "path": "/home/liguiping/iwmc-stage3-build/iwmc_bench",
+      "sha256": "024fb9736a37e3839cd4e2e5e3abf8e97ab8c4efb1988f937641ec3c84996034"
+    }
+  ]
+}

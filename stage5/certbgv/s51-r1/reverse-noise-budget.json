@@ -1,0 +1,25 @@
+{
+  "formula": "Bmin >= N*F*2^(lambda-1); Bmax < Q/(2*t*K)",
+  "assumed_F_bits": 96,
+  "rows": [
+    {
+      "lambda": 40,
+      "min_smudge_bits_for_F_2^96": 149,
+      "max_smudge_bits_correctness": 162,
+      "feasible": true
+    },
+    {
+      "lambda": 64,
+      "min_smudge_bits_for_F_2^96": 173,
+      "max_smudge_bits_correctness": 162,
+      "feasible": false
+    },
+    {
+      "lambda": 80,
+      "min_smudge_bits_for_F_2^96": 189,
+      "max_smudge_bits_correctness": 162,
+      "feasible": false
+    }
+  ],
+  "warning": "F=2^96 is an instance envelope, not a universal theorem"
+}

@@ -1,0 +1,43 @@
+{
+  "actual_group_B": {
+    "K": 10,
+    "W": 40,
+    "Vmin": 20,
+    "rho": "3/4",
+    "N": 16384,
+    "slots": 1024,
+    "nodes": [
+      {
+        "node": "input",
+        "op": "encrypt"
+      },
+      {
+        "node": "squares",
+        "op": "10 ciphertext squares; delayed relinearization on V"
+      },
+      {
+        "node": "score",
+        "op": "public-linear combination"
+      },
+      {
+        "node": "align",
+        "op": "plaintext-space reduction/add constants"
+      },
+      {
+        "node": "msb_S",
+        "op": "extractMSB_mod2r"
+      },
+      {
+        "node": "msb_V",
+        "op": "extractMSB_mod2r"
+      },
+      {
+        "node": "and",
+        "op": "ciphertext multiply"
+      }
+    ],
+    "known_total_cc_mults": 46,
+    "warning": "46 is operation count, not proven multiplicative depth."
+  },
+  "status": "PASS_SOURCE_RECONSTRUCTION"
+}

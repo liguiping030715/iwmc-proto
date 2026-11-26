@@ -1,0 +1,3 @@
+[ 20:01:58 ] WARNING: ctxtPrimeSize: non-optimal targetSize
+[ 20:01:58 ] WARNING: CheckPrimes: non-FFT prime in smallPrimes
+[ 20:01:58 ] WARNING: CheckPrimes: non-FFT prime in smallPrimes

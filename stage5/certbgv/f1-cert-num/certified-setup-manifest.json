@@ -1,0 +1,26 @@
+{
+  "configuration": {
+    "m": 21845,
+    "p": 193,
+    "phi_m": 16384,
+    "r": 1,
+    "security_level_estimate_bits": 130.345,
+    "simd_slots": 1024
+  },
+  "minimal_setup_calls": [
+    "GenSecKey(193,1)",
+    "GenKeySWmatrix(2,1,0,0,193)"
+  ],
+  "non_disclosure": "Only aggregate exact traces are retained; no secret or error coefficients are written.",
+  "predeclared_policy": {
+    "B_each_RLWE_error_can_inf": "2^20",
+    "B_sk_can_inf": "2^12",
+    "trace_order": 16
+  },
+  "scope": "isolated F_Setup-hybrid diagnostic; no frozen or production file modified",
+  "source_sha256": {
+    "frozen_keys": "11e8363a97403787ff0ac7e3ef141cff85779db3fee64227dc40b037243520d8",
+    "harness": "fcecc728e3ffab302f385003c9a2ef617a3503a0a377f4085b9d04600f4b6fa2",
+    "instrumented_keys": "7102674f6b559f8da18d19ee2ef6c4a6b62eb0f045b05f3cb3883bdb0144f30f"
+  }
+}

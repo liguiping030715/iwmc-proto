@@ -1,0 +1,9 @@
+{
+  "blocking_source_calls": [
+    "Ctxt.cpp:1705 naturalPrimeSet",
+    "Ctxt.cpp:1727-1745 computeIntervalForMul/getSet4Size"
+  ],
+  "proposed_policy": "retain all normal ciphertext primes and permit only mandatory special-prime mod-up/down",
+  "status": "UNVERIFIED",
+  "why_not_fixed": "stock high-level multiply overrides the proposed policy from noiseBound metadata."
+}

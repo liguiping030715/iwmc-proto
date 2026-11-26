@@ -1,0 +1,2 @@
+direct_66=1 joint_ctct=20 joint_depth=4
+full_10party_66=1 total_ctct=30 total_depth=5 final_primeSet=[6,7,8,9,10,11,12,13] final_primes=8 final_log2Q=422.994 intFactor=43 bitCapacity=160 centered_phase_bits=254

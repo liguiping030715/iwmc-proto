@@ -1,0 +1,12 @@
+{
+  "ring": "Z[X]/Phi_21845(X)",
+  "m": 21845,
+  "N": 16384,
+  "coefficient_to_canonical_inf_bound": "||a||can,infty <= N ||a||coeff,infty <= sqrt(N)||a||coeff,2",
+  "canonical_to_coefficient_inf_bound": "||a||coeff,infty <= C_inv ||a||can,infty",
+  "certified_C_inv": "N^2*(N*sqrt(N))^(N-1)",
+  "log2_certified_C_inv": 344071.0,
+  "proof": "Trace Gram matrix has integer entries bounded by N; Hadamard gives cofactor <=(N sqrt(N))^(N-1), |det|>=1, and each trace coordinate <=N||a||can.",
+  "powerful_basis": "Not used as a shortcut. No floating matrix norm is promoted to a certificate.",
+  "consequence": "This general analytic inverse constant is finite but far exceeds log2(Q_out) and is therefore vacuous for a concrete budget."
+}

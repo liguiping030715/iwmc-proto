@@ -1,0 +1,10 @@
+{
+  "criterion": "3*A_out < Q_out/2",
+  "missing": [
+    "certified fresh B_r,B_e0,B_e1",
+    "fixed normal-prime sequence",
+    "fixed mod-down rounding recurrence",
+    "certified final Q_out excluding specials"
+  ],
+  "status": "UNINSTANTIATED"
+}

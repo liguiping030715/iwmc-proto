@@ -1,0 +1,6 @@
+{
+  "lambda40": "UNVERIFIED",
+  "lambda64": "UNVERIFIED",
+  "lambda80": "FAIL in frozen P2 table",
+  "reason": "missing output theorem and flooding-distribution proof"
+}

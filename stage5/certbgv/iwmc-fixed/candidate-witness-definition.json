@@ -1,0 +1,12 @@
+{
+  "W_valid": {
+    "evaluation_key_errors": "three certified errors, each <=2^20",
+    "freshness": "requires independently certified bounds B_r,B_e0,B_e1 for each submitted encryption",
+    "plaintext": "canonical M* with powerful coordinates in [-96,96]",
+    "public_key_error": "certified canonical infinity norm <=2^20",
+    "secret_key": "certified canonical infinity norm <=2^12",
+    "slots": "z_i in {-1,0,1}^1024"
+  },
+  "not_claimed": "No existing Gate 1 witness set is asserted to imply W_valid for p=193.",
+  "status": "CONDITIONAL"
+}

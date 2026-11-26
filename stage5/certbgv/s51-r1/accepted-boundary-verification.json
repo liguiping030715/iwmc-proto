@@ -1,0 +1,4 @@
+{
+  "status": "BLOCKED",
+  "reason": "No isolated production-prover construction path was found that can bind a near-l2-bound BGV witness to the frozen statement and verify_v3 without modifying frozen artifacts. Diagnostic post-encryption injections are excluded."
+}

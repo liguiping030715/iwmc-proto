@@ -1,0 +1,24 @@
+{
+  "D5_requirements": {
+    "ctct_multiplications": 30,
+    "frobenius": 0,
+    "key_switches": [
+      "s^2 -> s"
+    ],
+    "multiplicative_depth": 5,
+    "rotations": 0
+  },
+  "full_default_setup_comparison": {
+    "historical_error_items": 105,
+    "historical_matrices": 35,
+    "not_required_for_this_D5": true
+  },
+  "generated": {
+    "columns_per_matrix": 3,
+    "evaluation_key_RLWE_errors": 3,
+    "key_switch_matrices": 1,
+    "public_key_RLWE_errors": 1,
+    "total_RLWE_errors": 4
+  },
+  "status": "PASS (isolated minimum)"
+}

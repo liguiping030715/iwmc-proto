@@ -1,0 +1,5 @@
+{
+  "margin": "log2(Q_out)-1-log2(3*A_out)",
+  "reason": "both Q_out and A_out need fixed schedule plus fresh witness certificate",
+  "status": "UNINSTANTIATED"
+}

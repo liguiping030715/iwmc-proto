@@ -1,0 +1,7 @@
+{
+  "Gate1": "conditional input binding",
+  "P2": "fresh bound plus instance envelope",
+  "OutputNoise": "UNVERIFIED: no non-vacuous universal propagation theorem",
+  "VDec": "hybrid assumption",
+  "Composition": "blocked by OutputNoise and VDec"
+}

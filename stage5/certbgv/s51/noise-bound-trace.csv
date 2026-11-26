@@ -1,0 +1,3 @@
+node,theoretical_bound,observed,verdict
+fresh,2^40.56,NA,conditional
+output,unavailable,<=2^96 instance envelope,unverified

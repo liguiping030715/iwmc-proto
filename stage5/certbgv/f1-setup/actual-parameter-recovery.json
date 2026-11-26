@@ -1,0 +1,99 @@
+{
+  "source": "f1-probe.log; rebuilt independent discovery context with the E0 ContextBuilder request",
+  "ciphertext_primeSet": "[6,7,8,9,10,11]",
+  "special_primeSet": "[12,13]",
+  "primes": [
+    {
+      "index": 0,
+      "value": 66570977281
+    },
+    {
+      "index": 1,
+      "value": 63349800961
+    },
+    {
+      "index": 2,
+      "value": 4123105689601
+    },
+    {
+      "index": 3,
+      "value": 32984845516801
+    },
+    {
+      "index": 4,
+      "value": 253616812195841
+    },
+    {
+      "index": 5,
+      "value": 2005478607421441
+    },
+    {
+      "index": 6,
+      "value": 17075888025763841
+    },
+    {
+      "index": 7,
+      "value": 16372211321405441
+    },
+    {
+      "index": 8,
+      "value": 16442578991841281
+    },
+    {
+      "index": 9,
+      "value": 16817873234165761
+    },
+    {
+      "index": 10,
+      "value": 17849932400558081
+    },
+    {
+      "index": 11,
+      "value": 15914821463572481
+    },
+    {
+      "index": 12,
+      "value": 989545365504001
+    },
+    {
+      "index": 13,
+      "value": 992477351772161
+    }
+  ],
+  "digits": [
+    {
+      "index": 0,
+      "set": "[6,7]",
+      "log2Q": 107.785
+    },
+    {
+      "index": 1,
+      "set": "[8,9]",
+      "log2Q": 107.769
+    },
+    {
+      "index": 2,
+      "set": "[10,11]",
+      "log2Q": 107.808
+    }
+  ],
+  "key_switch_matrix_count": 35,
+  "columns_per_matrix": [
+    3
+  ],
+  "key_switch_plaintext_spaces": [
+    193
+  ],
+  "key_switch_noise_bounds_are": "HElib heuristic fields; not F1 strict constants",
+  "intFactor_sources": [
+    "src/Ctxt.cpp:1558-1574 tensor product",
+    "src/Ctxt.cpp:393-555 mod-down",
+    "src/keys.cpp:1410-1418 decrypt normalization"
+  ],
+  "sampler_sources": [
+    "src/sample.cpp:342-405 small bounded",
+    "src/sample.cpp:445-509 Gaussian bounded",
+    "src/keys.cpp:20-48 RLWE1",
+    "src/keys.cpp:1159-1270 key switching matrix generation"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "status": "NOT_CONSTRUCTED",
+  "reason": "Gate A target state-space conflicts with actual frozen weights; no polynomial is fitted to an unverified 861/158 domain."
+}

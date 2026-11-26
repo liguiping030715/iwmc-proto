@@ -1,0 +1,55 @@
+context_primes=14
+prime index=0 value=66570977281
+prime index=1 value=63349800961
+prime index=2 value=4123105689601
+prime index=3 value=32984845516801
+prime index=4 value=253616812195841
+prime index=5 value=2005478607421441
+prime index=6 value=17075888025763841
+prime index=7 value=16372211321405441
+prime index=8 value=16442578991841281
+prime index=9 value=16817873234165761
+prime index=10 value=17849932400558081
+prime index=11 value=15914821463572481
+prime index=12 value=989545365504001
+prime index=13 value=992477351772161
+ctxt_set=[6,7,8,9,10,11] special_set=[12,13] digits=3 sk_bound=281.95
+digit index=0 set=[6,7] log2Q=107.785
+digit index=1 set=[8,9] log2Q=107.769
+digit index=2 set=[10,11] log2Q=107.808
+ks_count=35
+ks index=0 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=2 from_power_x=1
+ks index=1 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=3 from_power_x=1
+ks index=2 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=3
+ks index=3 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=9
+ks index=4 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=27
+ks index=5 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=81
+ks index=6 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=243
+ks index=7 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=729
+ks index=8 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=2187
+ks index=9 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=6561
+ks index=10 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=19683
+ks index=11 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=15359
+ks index=12 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=2387
+ks index=13 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=7161
+ks index=14 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=21483
+ks index=15 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=20759
+ks index=16 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=18587
+ks index=17 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=12071
+ks index=18 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=2891
+ks index=19 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=10796
+ks index=20 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=13091
+ks index=21 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=16576
+ks index=22 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=10541
+ks index=23 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=15131
+ks index=24 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=256
+ks index=25 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=10031
+ks index=26 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=19211
+ks index=27 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=11306
+ks index=28 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=9011
+ks index=29 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=5526
+ks index=30 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=11561
+ks index=31 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=6971
+ks index=32 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=273
+ks index=33 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=8994
+ks index=34 cols=3 ptxt=193 log2_noise_heuristic=25.3248 from_power_s=1 from_power_x=8722

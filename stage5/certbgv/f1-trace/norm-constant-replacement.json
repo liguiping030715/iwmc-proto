@@ -1,0 +1,18 @@
+{
+  "m": 21845,
+  "factorization": [
+    5,
+    17,
+    257
+  ],
+  "D_m_formula": "product 2/(l*tan(pi/(2l)))",
+  "strict_chain": "D_m < (4/pi)^3 < 64/27 < 3",
+  "safe_rational_D": 3,
+  "applies_to": "final PowerfulDCRT decryption conversion only",
+  "does_not_apply_to": [
+    "standard polynomial digit decomposition",
+    "key-switch error",
+    "mod-down rounding",
+    "intermediate ciphertext arithmetic"
+  ]
+}
