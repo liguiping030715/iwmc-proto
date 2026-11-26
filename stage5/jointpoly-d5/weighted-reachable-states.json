@@ -1,0 +1,59 @@
+[
+  {
+    "weights": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "gcd": 4,
+    "normalized_W": 10,
+    "reachable_VL": 66,
+    "S_values": 38,
+    "equal_weight_d10_applies": true
+  },
+  {
+    "weights": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      2,
+      2
+    ],
+    "gcd": 1,
+    "normalized_W": 40,
+    "reachable_VL": 858,
+    "S_values": 157,
+    "equal_weight_d10_applies": false
+  },
+  {
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      31
+    ],
+    "gcd": 1,
+    "normalized_W": 40,
+    "reachable_VL": 165,
+    "S_values": 99,
+    "equal_weight_d10_applies": false
+  }
+]

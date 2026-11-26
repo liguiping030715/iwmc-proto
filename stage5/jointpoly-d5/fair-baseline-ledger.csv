@@ -1,0 +1,6 @@
+route,status
+LTE-Frozen,not rerun
+LTE-Normalized,static range only
+SeparatePoly,not implemented
+JointPoly-D5,algebraically verified only
+Dual-Count-JointPoly,not implemented

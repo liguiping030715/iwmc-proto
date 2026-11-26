@@ -1,0 +1,7 @@
+{
+  "status": "UNVERIFIED",
+  "distribution": "Must be inherited from the R1 audited production sampler; E0 added none.",
+  "shift_lemma": "For independent uniform coefficients, TV=1-product_j max(0,1-|delta_j|/(2B_sm+1)) <= ||delta||_1/(2B_sm+1).",
+  "lambda_40_64_80": "Need certified delta_secret and E_out in the actual final conversion.",
+  "p193_effect": "Correctness and flooding ceilings both contain p=193; old binary values are not portable."
+}

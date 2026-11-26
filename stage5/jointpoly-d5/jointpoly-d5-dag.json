@@ -1,0 +1,11 @@
+{
+  "candidate_counts": {
+    "input_squares": 10,
+    "joint_multiplications": 20,
+    "total": 30,
+    "joint_depth": 4,
+    "total_depth": 5
+  },
+  "depth_lower_bound": "degree 10 implies depth >= ceil(log2(10))=4 in an ordinary multiplication circuit",
+  "status": "CANDIDATE; exact HE operation ledger pending"
+}
