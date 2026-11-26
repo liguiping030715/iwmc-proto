@@ -44,7 +44,7 @@ See [`THIRD_PARTY.md`](THIRD_PARTY.md) for the exact local delta and checksums.
 ## Clone and materialize dependencies
 
 ```bash
-git clone --recursive https://github.com/liguiping030715/iwmc-proto.git
+git clone https://github.com/liguiping030715/iwmc-proto.git
 cd iwmc-proto
 ./scripts/bootstrap_deps.sh
 ```

@@ -28,6 +28,9 @@ LaZer delta as an auditable patch plus two overlay files.
 
 The LaZer commit is reachable upstream but is not the current tip of `main`; the
 submodule therefore pins the exact historical commit rather than a moving branch.
+LaZer records its nested `src/labrador` submodule with an SSH URL; the bootstrap
+script rewrites that URL to HTTPS in the local clone so no GitHub SSH key is
+required.
 
 ### LaZer local delta
 
