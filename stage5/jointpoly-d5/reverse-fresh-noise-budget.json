@@ -1,0 +1,20 @@
+{
+  "status": "PARAMETRIC-ONLY",
+  "observed_final_log2Q": 422.994,
+  "p": 193,
+  "K": 10,
+  "ordinary_arithmetic_cap_log2_error": 414.4015429627319,
+  "flooding_zero_error_ceiling_log2_Bsm": 411.07961486784455,
+  "B_fresh": "C_enc*(B_e0+B_u*B_pk_error+B_e1*B_sk)",
+  "mul": "E_mul <= M1*E2+M2*E1+p*E1*E2+E_relin(B_evalkey_error,decomposition)",
+  "modswitch": "E_ms <= rho*E+E_ms_round",
+  "decrypt": "p*C_dec(intFactor)*E_out < Q_final/2",
+  "uniform_minimum": "B_sm >= (2^lambda*||delta_secret||_1-1)/2",
+  "uniform_maximum": "B_sm < Q_final/(2*p*K)-C_dec(intFactor)*E_out/K",
+  "lambda": [
+    40,
+    64,
+    80
+  ],
+  "reason": "No certified canonical bounds for sampler tails, public/evaluation-key error, decomposition/rounding, or secret-dependent translation were supplied; none is set to zero."
+}

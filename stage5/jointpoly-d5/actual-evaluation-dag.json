@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "schedule": "six y-groups plus shared x^8(69x+103xy+184x^2) tail",
+  "joint": {
+    "x_powers": 7,
+    "y_powers": 5,
+    "group_products": 6,
+    "tail_products": 2,
+    "ctct_total": 20,
+    "depth": 4
+  },
+  "full": {
+    "input_squares": 10,
+    "joint_ctct_total": 20,
+    "ctct_total": 30,
+    "depth": 5
+  },
+  "relinearization": "explicitly after every recorded ciphertext-ciphertext multiplication",
+  "trace": "actual-operation-ledger.csv"
+}

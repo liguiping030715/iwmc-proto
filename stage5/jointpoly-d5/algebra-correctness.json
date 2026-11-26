@@ -1,0 +1,16 @@
+{
+  "equal_weight_normalized_states": 66,
+  "simplex_states": 66,
+  "universal_integer_simplex_states": 861,
+  "universal_score_values": 158,
+  "equal_weight_score_values": 38,
+  "newton_nonzero_terms": 27,
+  "expanded_monomials": 49,
+  "all_59049_labels_correct": true,
+  "task_claims": {
+    "states": 861,
+    "scores": 158,
+    "newton": 27,
+    "monomials": 49
+  }
+}

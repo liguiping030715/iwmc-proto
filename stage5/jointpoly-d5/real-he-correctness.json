@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "direct_encrypted_statistics": {
+    "states": 66,
+    "all_slots_correct": true,
+    "joint_ctct_multiplications": 20,
+    "joint_depth": 4
+  },
+  "full_10party_tristate_inputs": {
+    "representatives": 66,
+    "all_slots_correct": true,
+    "total_ctct_multiplications": 30,
+    "total_depth": 5,
+    "primeSet": "[6,7,8,9,10,11,12,13]",
+    "log2Q": 422.994,
+    "intFactor": 43,
+    "bitCapacity": 160,
+    "centered_coefficient_phase_bits_observed": 254
+  },
+  "scope_limit": "Secret key was used only for E0 diagnosis and correctness, not a threshold-security result."
+}

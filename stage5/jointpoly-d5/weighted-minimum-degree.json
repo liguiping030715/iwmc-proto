@@ -1,0 +1,843 @@
+{
+  "field": 193,
+  "method": "incremental total-degree monomial family with modular Gaussian elimination",
+  "results": {
+    "equal": {
+      "weights": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "states": 66,
+      "minimum_degree": 10,
+      "ranks": [
+        {
+          "degree": 0,
+          "rank": 1,
+          "augmented_rank": 2,
+          "fits": false
+        },
+        {
+          "degree": 1,
+          "rank": 3,
+          "augmented_rank": 4,
+          "fits": false
+        },
+        {
+          "degree": 2,
+          "rank": 6,
+          "augmented_rank": 7,
+          "fits": false
+        },
+        {
+          "degree": 3,
+          "rank": 10,
+          "augmented_rank": 11,
+          "fits": false
+        },
+        {
+          "degree": 4,
+          "rank": 15,
+          "augmented_rank": 16,
+          "fits": false
+        },
+        {
+          "degree": 5,
+          "rank": 21,
+          "augmented_rank": 22,
+          "fits": false
+        },
+        {
+          "degree": 6,
+          "rank": 28,
+          "augmented_rank": 29,
+          "fits": false
+        },
+        {
+          "degree": 7,
+          "rank": 36,
+          "augmented_rank": 37,
+          "fits": false
+        },
+        {
+          "degree": 8,
+          "rank": 45,
+          "augmented_rank": 46,
+          "fits": false
+        },
+        {
+          "degree": 9,
+          "rank": 55,
+          "augmented_rank": 56,
+          "fits": false
+        },
+        {
+          "degree": 10,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 11,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 12,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 13,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 14,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 15,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 16,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 17,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 18,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 19,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 20,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 21,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 22,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 23,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 24,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 25,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 26,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 27,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 28,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 29,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 30,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 31,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 32,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 33,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 34,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 35,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 36,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 37,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 38,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 39,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        },
+        {
+          "degree": 40,
+          "rank": 66,
+          "augmented_rank": 66,
+          "fits": true
+        }
+      ]
+    },
+    "general": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        2,
+        2
+      ],
+      "states": 858,
+      "minimum_degree": 40,
+      "ranks": [
+        {
+          "degree": 0,
+          "rank": 1,
+          "augmented_rank": 2,
+          "fits": false
+        },
+        {
+          "degree": 1,
+          "rank": 3,
+          "augmented_rank": 4,
+          "fits": false
+        },
+        {
+          "degree": 2,
+          "rank": 6,
+          "augmented_rank": 7,
+          "fits": false
+        },
+        {
+          "degree": 3,
+          "rank": 10,
+          "augmented_rank": 11,
+          "fits": false
+        },
+        {
+          "degree": 4,
+          "rank": 15,
+          "augmented_rank": 16,
+          "fits": false
+        },
+        {
+          "degree": 5,
+          "rank": 21,
+          "augmented_rank": 22,
+          "fits": false
+        },
+        {
+          "degree": 6,
+          "rank": 28,
+          "augmented_rank": 29,
+          "fits": false
+        },
+        {
+          "degree": 7,
+          "rank": 36,
+          "augmented_rank": 37,
+          "fits": false
+        },
+        {
+          "degree": 8,
+          "rank": 45,
+          "augmented_rank": 46,
+          "fits": false
+        },
+        {
+          "degree": 9,
+          "rank": 55,
+          "augmented_rank": 56,
+          "fits": false
+        },
+        {
+          "degree": 10,
+          "rank": 66,
+          "augmented_rank": 67,
+          "fits": false
+        },
+        {
+          "degree": 11,
+          "rank": 78,
+          "augmented_rank": 79,
+          "fits": false
+        },
+        {
+          "degree": 12,
+          "rank": 91,
+          "augmented_rank": 92,
+          "fits": false
+        },
+        {
+          "degree": 13,
+          "rank": 105,
+          "augmented_rank": 106,
+          "fits": false
+        },
+        {
+          "degree": 14,
+          "rank": 120,
+          "augmented_rank": 121,
+          "fits": false
+        },
+        {
+          "degree": 15,
+          "rank": 136,
+          "augmented_rank": 137,
+          "fits": false
+        },
+        {
+          "degree": 16,
+          "rank": 153,
+          "augmented_rank": 154,
+          "fits": false
+        },
+        {
+          "degree": 17,
+          "rank": 171,
+          "augmented_rank": 172,
+          "fits": false
+        },
+        {
+          "degree": 18,
+          "rank": 190,
+          "augmented_rank": 191,
+          "fits": false
+        },
+        {
+          "degree": 19,
+          "rank": 210,
+          "augmented_rank": 211,
+          "fits": false
+        },
+        {
+          "degree": 20,
+          "rank": 231,
+          "augmented_rank": 232,
+          "fits": false
+        },
+        {
+          "degree": 21,
+          "rank": 253,
+          "augmented_rank": 254,
+          "fits": false
+        },
+        {
+          "degree": 22,
+          "rank": 276,
+          "augmented_rank": 277,
+          "fits": false
+        },
+        {
+          "degree": 23,
+          "rank": 300,
+          "augmented_rank": 301,
+          "fits": false
+        },
+        {
+          "degree": 24,
+          "rank": 325,
+          "augmented_rank": 326,
+          "fits": false
+        },
+        {
+          "degree": 25,
+          "rank": 351,
+          "augmented_rank": 352,
+          "fits": false
+        },
+        {
+          "degree": 26,
+          "rank": 378,
+          "augmented_rank": 379,
+          "fits": false
+        },
+        {
+          "degree": 27,
+          "rank": 406,
+          "augmented_rank": 407,
+          "fits": false
+        },
+        {
+          "degree": 28,
+          "rank": 435,
+          "augmented_rank": 436,
+          "fits": false
+        },
+        {
+          "degree": 29,
+          "rank": 465,
+          "augmented_rank": 466,
+          "fits": false
+        },
+        {
+          "degree": 30,
+          "rank": 496,
+          "augmented_rank": 497,
+          "fits": false
+        },
+        {
+          "degree": 31,
+          "rank": 528,
+          "augmented_rank": 529,
+          "fits": false
+        },
+        {
+          "degree": 32,
+          "rank": 561,
+          "augmented_rank": 562,
+          "fits": false
+        },
+        {
+          "degree": 33,
+          "rank": 595,
+          "augmented_rank": 596,
+          "fits": false
+        },
+        {
+          "degree": 34,
+          "rank": 630,
+          "augmented_rank": 631,
+          "fits": false
+        },
+        {
+          "degree": 35,
+          "rank": 666,
+          "augmented_rank": 667,
+          "fits": false
+        },
+        {
+          "degree": 36,
+          "rank": 703,
+          "augmented_rank": 704,
+          "fits": false
+        },
+        {
+          "degree": 37,
+          "rank": 741,
+          "augmented_rank": 742,
+          "fits": false
+        },
+        {
+          "degree": 38,
+          "rank": 780,
+          "augmented_rank": 781,
+          "fits": false
+        },
+        {
+          "degree": 39,
+          "rank": 820,
+          "augmented_rank": 821,
+          "fits": false
+        },
+        {
+          "degree": 40,
+          "rank": 858,
+          "augmented_rank": 858,
+          "fits": true
+        }
+      ]
+    },
+    "skew": {
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        31
+      ],
+      "states": 165,
+      "minimum_degree": 19,
+      "ranks": [
+        {
+          "degree": 0,
+          "rank": 1,
+          "augmented_rank": 2,
+          "fits": false
+        },
+        {
+          "degree": 1,
+          "rank": 3,
+          "augmented_rank": 4,
+          "fits": false
+        },
+        {
+          "degree": 2,
+          "rank": 6,
+          "augmented_rank": 7,
+          "fits": false
+        },
+        {
+          "degree": 3,
+          "rank": 10,
+          "augmented_rank": 11,
+          "fits": false
+        },
+        {
+          "degree": 4,
+          "rank": 15,
+          "augmented_rank": 16,
+          "fits": false
+        },
+        {
+          "degree": 5,
+          "rank": 21,
+          "augmented_rank": 22,
+          "fits": false
+        },
+        {
+          "degree": 6,
+          "rank": 28,
+          "augmented_rank": 29,
+          "fits": false
+        },
+        {
+          "degree": 7,
+          "rank": 36,
+          "augmented_rank": 37,
+          "fits": false
+        },
+        {
+          "degree": 8,
+          "rank": 45,
+          "augmented_rank": 46,
+          "fits": false
+        },
+        {
+          "degree": 9,
+          "rank": 55,
+          "augmented_rank": 56,
+          "fits": false
+        },
+        {
+          "degree": 10,
+          "rank": 66,
+          "augmented_rank": 67,
+          "fits": false
+        },
+        {
+          "degree": 11,
+          "rank": 78,
+          "augmented_rank": 79,
+          "fits": false
+        },
+        {
+          "degree": 12,
+          "rank": 91,
+          "augmented_rank": 92,
+          "fits": false
+        },
+        {
+          "degree": 13,
+          "rank": 105,
+          "augmented_rank": 106,
+          "fits": false
+        },
+        {
+          "degree": 14,
+          "rank": 120,
+          "augmented_rank": 121,
+          "fits": false
+        },
+        {
+          "degree": 15,
+          "rank": 135,
+          "augmented_rank": 136,
+          "fits": false
+        },
+        {
+          "degree": 16,
+          "rank": 147,
+          "augmented_rank": 148,
+          "fits": false
+        },
+        {
+          "degree": 17,
+          "rank": 156,
+          "augmented_rank": 157,
+          "fits": false
+        },
+        {
+          "degree": 18,
+          "rank": 162,
+          "augmented_rank": 163,
+          "fits": false
+        },
+        {
+          "degree": 19,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 20,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 21,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 22,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 23,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 24,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 25,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 26,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 27,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 28,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 29,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 30,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 31,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 32,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 33,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 34,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 35,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 36,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 37,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 38,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 39,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        },
+        {
+          "degree": 40,
+          "rank": 165,
+          "augmented_rank": 165,
+          "fits": true
+        }
+      ]
+    }
+  },
+  "cross_checks": {
+    "equal": {
+      "9": {
+        "degree": 9,
+        "rank": 55,
+        "augmented_rank": 56,
+        "fits": false
+      },
+      "10": {
+        "degree": 10,
+        "rank": 66,
+        "augmented_rank": 66,
+        "fits": true
+      }
+    },
+    "general": {
+      "39": {
+        "degree": 39,
+        "rank": 820,
+        "augmented_rank": 821,
+        "fits": false
+      },
+      "40": {
+        "degree": 40,
+        "rank": 858,
+        "augmented_rank": 858,
+        "fits": true
+      }
+    },
+    "skew": {
+      "18": {
+        "degree": 18,
+        "rank": 162,
+        "augmented_rank": 163,
+        "fits": false
+      },
+      "19": {
+        "degree": 19,
+        "rank": 165,
+        "augmented_rank": 165,
+        "fits": true
+      }
+    }
+  },
+  "scope": "Only these reachable bivariate state sets over F_193; not another arithmetic model."
+}
