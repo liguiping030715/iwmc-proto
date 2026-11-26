@@ -1,0 +1,800 @@
+diff --git a/scripts/lnp-tbox-codegen.sage b/scripts/lnp-tbox-codegen.sage
+index 02ffa67..0da91c3 100644
+--- a/scripts/lnp-tbox-codegen.sage
++++ b/scripts/lnp-tbox-codegen.sage
+@@ -512,9 +512,9 @@ out += f"""static const int_srcptr {name}_l2Bsq[] = {l2Bsq};
+ static const int_srcptr {name}_Ppmodq[] = {Ppmodq_array};
+ static const polyring_t {name}_ring = {{{{{name}_q, {d}, {ceil(log(q-1,2))}, {log2d}, moduli_d{d}, {nmoduli}, {name}_Pmodq, {name}_Ppmodq, {name}_inv2}}}};
+ static const dcompress_params_t {name}_dcomp = {{{{ {name}_q, {name}_qminus1, {name}_m, {name}_mby2, {name}_gamma, {name}_gammaby2, {name}_pow2D, {name}_pow2Dby2, {D}, {m % 2}, {ceil(log(m,2))} }}}};
+-static const abdlop_params_t {name}_tbox = {{{{ {name}_ring, {name}_dcomp, {m1 + Z}, {m2}, {l}, {256/d * 2 + 1 + lmbda/2 + 1}, {kmsis}, {name}_Bsq, {nu}, {omega}, {omega_bits}, {eta}, {rejs1}, {log2stdev1}, {name}_scM1, {name}_stdev1sq, {rejs2}, {log2stdev2}, {name}_scM2, {name}_stdev2sq}}}};
+-static const abdlop_params_t {name}_quad_eval_ = {{{{ {name}_ring, {name}_dcomp, {m1 + Z}, {m2}, {l + 256/d * 2 + 1}, {lmbda/2 + 1}, {kmsis}, {name}_Bsq, {nu}, {omega}, {omega_bits}, {eta}, {rejs1}, {log2stdev1}, {name}_scM1, {name}_stdev1sq, {rejs2}, {log2stdev2}, {name}_scM2, {name}_stdev2sq}}}};
+-static const abdlop_params_t {name}_quad_many_ = {{{{ {name}_ring, {name}_dcomp, {m1 + Z}, {m2}, {l + 256/d * 2 + 1 + lmbda/2}, {1}, {kmsis}, {name}_Bsq, {nu}, {omega}, {omega_bits}, {eta}, {rejs1}, {log2stdev1}, {name}_scM1, {name}_stdev1sq, {rejs2}, {log2stdev2}, {name}_scM2, {name}_stdev2sq}}}};
++static const abdlop_params_t {name}_tbox = {{{{ {name}_ring, {name}_dcomp, {m1 + Z}, {m2}, {l}, {256/d * (1 + approx_proof) + 1 + lmbda/2 + 1}, {kmsis}, {name}_Bsq, {nu}, {omega}, {omega_bits}, {eta}, {rejs1}, {log2stdev1}, {name}_scM1, {name}_stdev1sq, {rejs2}, {log2stdev2}, {name}_scM2, {name}_stdev2sq}}}};
++static const abdlop_params_t {name}_quad_eval_ = {{{{ {name}_ring, {name}_dcomp, {m1 + Z}, {m2}, {l + 256/d * (1 + approx_proof) + 1}, {lmbda/2 + 1}, {kmsis}, {name}_Bsq, {nu}, {omega}, {omega_bits}, {eta}, {rejs1}, {log2stdev1}, {name}_scM1, {name}_stdev1sq, {rejs2}, {log2stdev2}, {name}_scM2, {name}_stdev2sq}}}};
++static const abdlop_params_t {name}_quad_many_ = {{{{ {name}_ring, {name}_dcomp, {m1 + Z}, {m2}, {l + 256/d * (1 + approx_proof) + 1 + lmbda/2}, {1}, {kmsis}, {name}_Bsq, {nu}, {omega}, {omega_bits}, {eta}, {rejs1}, {log2stdev1}, {name}_scM1, {name}_stdev1sq, {rejs2}, {log2stdev2}, {name}_scM2, {name}_stdev2sq}}}};
+ static const lnp_quad_eval_params_t {name}_quad_eval = {{{{ {name}_quad_eval_, {name}_quad_many_, {lmbda}}}}};
+ static const lnp_tbox_params_t {name} = {{{{ {name}_tbox, {name}_quad_eval, {nbin}, {name}_n, {nprime}, {Z}, {nex}, {rejs3}, {log2stdev3}, {name}_scM3, {name}_stdev3sq, {rejs4}, {log2stdev4}, {name}_scM4, {name}_stdev4sq, {name}_Bz3sqr, {name}_Bz4, &{name}_l2Bsq[0], {name}_inv4, {int(ceil(proof_bits / 8))}UL }}}};
+ """
+diff --git a/src/lazer-in2.h b/src/lazer-in2.h
+index e15728a..43af981 100644
+--- a/src/lazer-in2.h
++++ b/src/lazer-in2.h
+@@ -1522,6 +1522,16 @@ int lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+                      polymat_t Pm, polyvec_t f, polymat_t Ds, polymat_t Dm,
+                      polyvec_t u, const lnp_tbox_params_t params);
+ 
++/* IWMC statement binding: st0 = H("IWMC-LNP22-v1", sid, pp, pk, ct, bounds)
++ * plus the parameter shape and norm bounds.  Feed the result to
++ * abdlop_hashcomm() together with tA1 and tB before lnp_tbox_prove(). */
++void lnp_tbox_statement_hash (uint8_t hash[32], const uint8_t *sid,
++                              size_t sidlen, const uint8_t *pp, size_t pplen,
++                              const uint8_t *pk, size_t pklen,
++                              const uint8_t *ct, size_t ctlen,
++                              const uint8_t *bounds, size_t boundslen,
++                              const lnp_tbox_params_t params);
++
+ void lnp_prover_init (lnp_prover_state_t state, const uint8_t ppseed[32],
+                       const lnp_tbox_params_t params);
+ void lnp_verifier_init (lnp_verifier_state_t state, const uint8_t ppseed[32],
+diff --git a/src/lin-proofs.c b/src/lin-proofs.c
+index b970bc9..bc786f4 100644
+--- a/src/lin-proofs.c
++++ b/src/lin-proofs.c
+@@ -1284,12 +1284,17 @@ __lnp_tbox_compute_z34 (uint8_t hash[32], polyvec_t tB, polyvec_t z3,
+   polyvec_alloc (z3_, Rq, 256 / d);
+   polyvec_alloc (z4_, Rq, 256 / d);
+   polyvec_alloc (tmp_polyvec, Rq, MAX (nex, nprime));
++  polyvec_set_zero (z3_);
++  polyvec_set_zero (z4_);
+ 
+   /* s1 = s1_,upsilon, m = m_,y3_,y4_,beta */
+   polyvec_get_subvec (s1_, s1, 0, m1, 1);
+   if (l > 0)
+     polyvec_get_subvec (m_, m, 0, l, 1);
+-  polyvec_get_subvec (beta, m, l + (256 / d) * 2, 1, 1);
++  polyvec_get_subvec (beta, m,
++                      l + (nex > 0 ? 256 / d : 0)
++                          + (nprime > 0 ? 256 / d : 0),
++                      1, 1);
+   polyvec_set_zero (beta);
+ 
+   polyvec_get_subvec (s21, s2, 0, m2 - kmsis, 1);
+@@ -3628,7 +3633,7 @@ ___schwartz_zippel_accumulate_z3 (
+ 
+       r1tptr[0] = r1t;
+ 
+-      for (i = 0; i < loff4; i++)
++      for (i = 0; i < loff3; i++)
+         {
+           poly = spolyvec_insert_elem (r1t, iy3 + 1 + 2 * i);
+           for (j = 0; j < d; j++)
+diff --git a/src/lnp-quad.c b/src/lnp-quad.c
+index f58cdd0..9000b05 100644
+--- a/src/lnp-quad.c
++++ b/src/lnp-quad.c
+@@ -474,7 +474,7 @@ lnp_quad_verify (uint8_t hash[32], poly_t c, polyvec_t z1, polyvec_t z21,
+   poly_urandom_autostable (c2, params->omega, params->log2omega, cseed, 0);
+   b = poly_eq (c, c2);
+   if (!b) {
+-    //printf("XXX recovering challenge failed.\n");
++    fprintf (stderr, "IWMC nprime0 trace: recovering challenge failed\n");
+     goto ret;
+   }
+ 
+@@ -492,7 +492,7 @@ lnp_quad_verify (uint8_t hash[32], poly_t c, polyvec_t z1, polyvec_t z21,
+   polyvec_l2sqr (l2sqr, z1);
+   b = int_le (l2sqr, bnd);
+   if (!b) {
+-    //printf("z1 norm bound check failed.");
++    fprintf (stderr, "IWMC nprime0 trace: z1 norm bound check failed\n");
+     goto ret;
+   }
+ 
+@@ -500,7 +500,7 @@ lnp_quad_verify (uint8_t hash[32], poly_t c, polyvec_t z1, polyvec_t z21,
+   polyvec_l2sqr (l2sqr, tmp1);
+   b = int_le (l2sqr, params->Bsqr);
+   if (!b) {
+-    //printf("norm bound check failed.");
++    fprintf (stderr, "IWMC nprime0 trace: w1 norm bound check failed\n");
+     goto ret;
+   }
+ 
+@@ -508,7 +508,7 @@ lnp_quad_verify (uint8_t hash[32], poly_t c, polyvec_t z1, polyvec_t z21,
+   polyvec_linf (linf, h);
+   b = int_le (linf, m);
+   if (!b) {
+-    //printf("h norm bound check failed.");
++    fprintf (stderr, "IWMC nprime0 trace: hint norm bound check failed\n");
+     goto ret;
+   }
+ 
+diff --git a/src/lnp-tbox.c b/src/lnp-tbox.c
+index 1119216..ffd53c7 100644
+--- a/src/lnp-tbox.c
++++ b/src/lnp-tbox.c
+@@ -2,6 +2,155 @@
+ #include "lazer.h"
+ #include "stopwatch.h"
+ 
++/* IWMC local transcript hardening: canonical, fixed-width field encoding.
++ * The caller must bind the full public statement to the initial hash.
++ * This transcript is intentionally incompatible with unpatched proofs. */
++static void
++_iwmc_tbox_absorb (uint8_t hash[32], const char *domain,
++                   polyvec_ptr a, polyvec_ptr b, polyring_srcptr ring)
++{
++  const unsigned int d = polyring_get_deg (ring);
++  const unsigned int na = a == NULL ? 0 : polyvec_get_nelems (a);
++  const unsigned int nb = b == NULL ? 0 : polyvec_get_nelems (b);
++  const size_t bytes = ((size_t)(na + nb) * d * ring->log2q + 7) / 8 + 16;
++  uint8_t *encoded = _alloc (bytes);
++  uint8_t shape[8];
++  size_t length;
++  unsigned int i;
++  polyvec_t acopy, bcopy;
++  coder_state_t coder;
++  shake128_state_t shake;
++  for (i = 0; i < 4; i++)
++    { shape[i] = (na >> (8 * i)) & 255; shape[4+i] = (nb >> (8 * i)) & 255; }
++  coder_enc_begin (coder, encoded);
++  if (a != NULL)
++    {
++      polyvec_alloc (acopy, ring, na);
++      polyvec_set (acopy, a);
++      polyvec_fromcrt (acopy);
++      polyvec_mod (acopy, acopy);
++      polyvec_redp (acopy, acopy);
++      coder_enc_urandom3 (coder, acopy, ring->q, ring->log2q);
++      polyvec_free (acopy);
++    }
++  if (b != NULL)
++    {
++      polyvec_alloc (bcopy, ring, nb);
++      polyvec_set (bcopy, b);
++      polyvec_fromcrt (bcopy);
++      polyvec_mod (bcopy, bcopy);
++      polyvec_redp (bcopy, bcopy);
++      coder_enc_urandom3 (coder, bcopy, ring->q, ring->log2q);
++      polyvec_free (bcopy);
++    }
++  coder_enc_end (coder);
++  length = coder_get_offset (coder) / 8;
++  ASSERT_ERR (length <= bytes);
++  shake128_init (shake);
++  shake128_absorb (shake, hash, 32);
++  shake128_absorb (shake, (const uint8_t *)domain, strlen (domain) + 1);
++  shake128_absorb (shake, shape, sizeof (shape));
++  shake128_absorb (shake, encoded, length);
++  shake128_squeeze (shake, hash, 32);
++  shake128_clear (shake);
++  _free (encoded, bytes);
++}
++
++
++/* Bind the IWMC public statement to the initial Fiat-Shamir state.
++ *
++ *   st0 = SHAKE128 ( "IWMC-LNP22-v1\0"
++ *                    || len32(sid) || sid || len32(pp) || pp
++ *                    || len32(pk) || pk || len32(ct) || ct
++ *                    || len32(bounds) || bounds
++ *                    || shape32(Z, nbin, nprime, nex, n[0..Z-1])
++ *                    || int(Bz3sqr) || int(Bz4) || int(l2Bsqr[0..Z-1]) )
++ *
++ * Every variable length field carries a 32 bit big endian length prefix, so
++ * two distinct statements can never encode to the same byte string.  The norm
++ * bounds are absorbed twice on purpose: once through the caller supplied
++ * bounds digest and once directly from params.  A proof produced under one
++ * bound therefore cannot be replayed against a params object carrying another.
++ *
++ * The caller must feed the result to abdlop_hashcomm() together with tA1 and
++ * tB before calling lnp_tbox_prove(), exactly as the upstream prover does.
++ */
++static void
++_iwmc_absorb_u32 (shake128_state_t shake, uint32_t value)
++{
++  uint8_t buf[4];
++  unsigned int i;
++  for (i = 0; i < 4; i++)
++    buf[i] = (uint8_t)((value >> (8 * (3 - i))) & 255);
++  shake128_absorb (shake, buf, 4);
++}
++
++static void
++_iwmc_absorb_int (shake128_state_t shake, int_srcptr value)
++{
++  uint8_t buf[8];
++  unsigned int i, j;
++  if (value == NULL)
++    {
++      _iwmc_absorb_u32 (shake, 0xffffffffU); /* absent marker */
++      return;
++    }
++  _iwmc_absorb_u32 (shake, value->nlimbs);
++  buf[0] = (uint8_t)(value->neg & 1);
++  shake128_absorb (shake, buf, 1);
++  for (i = 0; i < value->nlimbs; i++)
++    {
++      for (j = 0; j < 8; j++)
++        buf[j] = (uint8_t)((value->limbs[i] >> (8 * j)) & 255);
++      shake128_absorb (shake, buf, 8);
++    }
++}
++
++void
++lnp_tbox_statement_hash (uint8_t hash[32], const uint8_t *sid, size_t sidlen,
++                         const uint8_t *pp, size_t pplen, const uint8_t *pk,
++                         size_t pklen, const uint8_t *ct, size_t ctlen,
++                         const uint8_t *bounds, size_t boundslen,
++                         const lnp_tbox_params_t params)
++{
++  static const char domain[] = "IWMC-LNP22-v1";
++  shake128_state_t shake;
++  unsigned int i;
++
++  shake128_init (shake);
++  shake128_absorb (shake, (const uint8_t *)domain, sizeof (domain));
++
++  _iwmc_absorb_u32 (shake, (uint32_t)sidlen);
++  if (sidlen > 0)
++    shake128_absorb (shake, sid, sidlen);
++  _iwmc_absorb_u32 (shake, (uint32_t)pplen);
++  if (pplen > 0)
++    shake128_absorb (shake, pp, pplen);
++  _iwmc_absorb_u32 (shake, (uint32_t)pklen);
++  if (pklen > 0)
++    shake128_absorb (shake, pk, pklen);
++  _iwmc_absorb_u32 (shake, (uint32_t)ctlen);
++  if (ctlen > 0)
++    shake128_absorb (shake, ct, ctlen);
++  _iwmc_absorb_u32 (shake, (uint32_t)boundslen);
++  if (boundslen > 0)
++    shake128_absorb (shake, bounds, boundslen);
++
++  _iwmc_absorb_u32 (shake, params->Z);
++  _iwmc_absorb_u32 (shake, params->nbin);
++  _iwmc_absorb_u32 (shake, params->nprime);
++  _iwmc_absorb_u32 (shake, params->nex);
++  for (i = 0; i < params->Z; i++)
++    _iwmc_absorb_u32 (shake, params->n[i]);
++  _iwmc_absorb_int (shake, params->Bz3sqr);
++  _iwmc_absorb_int (shake, params->Bz4);
++  for (i = 0; i < params->Z; i++)
++    _iwmc_absorb_int (shake, params->l2Bsqr[i]);
++
++  shake128_squeeze (shake, hash, 32);
++  shake128_clear (shake);
++}
++
+ static inline void _expand_R_i (int8_t *Ri, unsigned int ncols, unsigned int i,
+                                 const uint8_t cseed[32]);
+ static inline void _expand_Rprime_i (int8_t *Rprimei, unsigned int ncols,
+@@ -69,16 +218,18 @@ static void __schwartz_zippel_accumulate_z4 (
+     spolymat_ptr R2i2[], spolyvec_ptr r1i2[], poly_ptr r0i2[],
+     spolymat_ptr R2t, spolyvec_ptr r1t, poly_ptr r0t, polymat_t Ds,
+     polymat_t Dm, polyvec_t u, polymat_t oDs, polymat_t oDm, polyvec_t z4,
+-    const uint8_t seed[32], uint32_t dom, const lnp_tbox_params_t params);
++    const uint8_t seed[32], const uint8_t rseed[32], uint32_t dom, const lnp_tbox_params_t params);
+ static void __schwartz_zippel_accumulate_z3 (
+     spolymat_ptr R2i[], spolyvec_ptr r1i[], poly_ptr r0i[],
+     spolymat_ptr R2i2[], spolyvec_ptr r1i2[], poly_ptr r0i2[],
+     spolymat_ptr R2t, spolyvec_ptr r1t, poly_ptr r0t, polymat_ptr Es[],
+     polymat_ptr Em[], polyvec_ptr v[], polymat_ptr oEs[], polymat_ptr oEm[],
+     polymat_t Ps, polymat_t Pm, polyvec_t f, polymat_t oPs, polymat_t oPm,
+-    polyvec_t z3, const uint8_t seed[32], uint32_t dom,
++    polyvec_t z3, const uint8_t seed[32], const uint8_t rseed[32], uint32_t dom,
+     const lnp_tbox_params_t params);
+ 
++#include "iwmc-selector.inc"
++
+ static inline void
+ __evaleq (poly_ptr res, spolymat_ptr Rprime2, spolyvec_ptr rprime1,
+           poly_ptr rprime0, polyvec_ptr s)
+@@ -175,6 +326,8 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+                 polyvec_t f, polymat_t Ds, polymat_t Dm, polyvec_t u,
+                 const uint8_t seed[32], const lnp_tbox_params_t params)
+ {
++  if (!_iwmc_selector_inputs_ok (Es, Em, v, Ps, Pm, f, params)) abort ();
++
+   abdlop_params_srcptr tbox = params->tbox;
+   abdlop_params_srcptr quad_eval = params->quad_eval->quad_eval;
+   polyring_srcptr Rq = tbox->ring;
+@@ -204,7 +357,7 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+   poly_ptr r0prime_sz2[lambda / 2];
+   shake128_state_t hstate;
+   coder_state_t cstate;
+-  uint8_t hash0[32];
++  uint8_t hashr[32];
+   uint8_t expseed[3 * 32];
+   const uint8_t *seed_rej34 = expseed;
+   const uint8_t *seed_cont = expseed + 32;
+@@ -363,7 +516,9 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+   _lnp_tbox_compute_z34 (hash, tB, z3, z4, s1, m, s2, Bprime, Es, Em, v, Ps,
+                          Pm, f, Ds, Dm, u, seed_rej34, params);
+   STOPWATCH_STOP (stopwatch_lnp_tbox_prove_z34);
+-  memcpy (hash0, hash, 32); // save this level of FS hash for later
++  memcpy (hashr, hash, 32); /* R/Rprime seed predates z3,z4. */
++  _iwmc_tbox_absorb (hash, "IWMC-LNP22-z34-v1",
++                      nex > 0 ? z3 : NULL, nprime > 0 ? z4 : NULL, Rq);
+ 
+   /* tB = (tB_,tg,t) */
+ 
+@@ -573,7 +728,10 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+   r0prime_sz[i] = r0primei;
+   poly_set_zero (r0prime_sz[i]);
+   coeff = poly_get_coeff (r0prime_sz[i], 0);
+-  int_set_i64 (coeff, -1);
++  /* With nprime == 0 there is no beta4 term, so (beta - o(beta)) / 2 is zero
++   * and this equation must degenerate to the tautology 0 == 0.  Keeping the
++   * constant -1 makes it unsatisfiable and rejects every nprime == 0 target. */
++  int_set_i64 (coeff, nprime > 0 ? -1 : 0);
+ 
+   /* accumulate schwarz-zippel .. */
+ 
+@@ -614,7 +772,7 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+       DEBUG_PRINTF (DEBUG_LEVEL >= 2, "%s", "schwarz-zippel upsilon evalqs");
+       __schwartz_zippel_accumulate_upsilon (
+           R2prime_sz, r1prime_sz, r0prime_sz, R2prime_sz2, r1prime_sz2,
+-          r0prime_sz2, R2t, r1t, r0t, hash, M + 2 * (d - 1), params);
++          r0prime_sz2, R2t, r1t, r0t, hash, M + 2 * (d - 1) + 1, params);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_prove_sz_upsilon);
+   STOPWATCH_START (stopwatch_lnp_tbox_prove_sz_bin, "lnp_tbox_prove_sz_bin");
+@@ -624,7 +782,7 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+       __schwartz_zippel_accumulate_bin (R2prime_sz, r1prime_sz, r0prime_sz,
+                                         R2prime_sz2, r1prime_sz2, r0prime_sz2,
+                                         R2t, r1t, r0t, Ps, Pm, f, oPs, oPm, of,
+-                                        hash, M + 2 * (d - 1) + 1, params);
++                                        hash, M + 2 * (d - 1) + 2, params);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_prove_sz_bin);
+   STOPWATCH_START (stopwatch_lnp_tbox_prove_sz_l2, "lnp_tbox_prove_sz_l2");
+@@ -634,7 +792,7 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+       __schwartz_zippel_accumulate_l2 (R2prime_sz, r1prime_sz, r0prime_sz,
+                                        R2prime_sz2, r1prime_sz2, r0prime_sz2,
+                                        R2t, r1t, r0t, Es, Em, v, oEs, oEm, ov,
+-                                       hash, M + 2 * (d - 1) + 2, params);
++                                       hash, M + 2 * (d - 1) + 3, params);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_prove_sz_l2);
+   STOPWATCH_START (stopwatch_lnp_tbox_prove_sz_z4, "lnp_tbox_prove_sz_z4");
+@@ -644,7 +802,7 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+       __schwartz_zippel_accumulate_z4 (R2prime_sz, r1prime_sz, r0prime_sz,
+                                        R2prime_sz2, r1prime_sz2, r0prime_sz2,
+                                        R2t, r1t, r0t, Ds, Dm, u, oDs, oDm, z4,
+-                                       hash0, M + 2 * (d - 1) + 2 + Z, params);
++                                       hash, hashr, M + 2 * (d - 1) + 3 + Z, params);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_prove_sz_z4);
+   STOPWATCH_START (stopwatch_lnp_tbox_prove_sz_z3, "lnp_tbox_prove_sz_z3");
+@@ -654,7 +812,7 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+       __schwartz_zippel_accumulate_z3 (
+           R2prime_sz, r1prime_sz, r0prime_sz, R2prime_sz2, r1prime_sz2,
+           r0prime_sz2, R2t, r1t, r0t, Es, Em, v, oEs, oEm, Ps, Pm, f, oPs, oPm,
+-          z3, hash0, M + 2 * (d - 1) + 2 + Z + 256, params);
++          z3, hash, hashr, M + 2 * (d - 1) + 3 + Z + 256, params);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_prove_sz_z3);
+ 
+@@ -727,6 +885,26 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+ 
+ #endif
+ 
++  /* Temporary regression trace: evaluate the generated lower-level equations
++   * against the exact witness, including the appended g block. */
++  polyvec_get_subvec (subv, s, (m1 + Z + l + loff + 1) * 2, lambda / 2, 2);
++  polyvec_get_subvec (subv_auto, s,
++                      (m1 + Z + l + loff + 1) * 2 + 1,
++                      lambda / 2, 2);
++  polyvec_get_subvec (subv2, m, l + loff + 1, lambda / 2, 1);
++  polyvec_set (subv, subv2);
++  polyvec_auto (subv_auto, subv2);
++  if (getenv ("IWMC_EQ_TRACE") != NULL)
++    for (i = 0; i < lambda / 2; i++)
++      {
++        unsigned int j, bad = 0;
++        __evaleq (tmp, R2prime_sz[i], r1prime_sz[i], r0prime_sz[i], s);
++        for (j = 0; j < d; j++)
++          bad += int_eqzero (poly_get_coeff (tmp, j)) != 1;
++        fprintf (stderr, "IWMC nprime0 trace: lower equation %u has %u nonzero coefficients\n",
++                 i, bad);
++      }
++
+   /* append list of input quadeqs */
+   const unsigned int off = lambda / 2 + 2;
+   for (i = lambda / 2 + 2; i < lambda / 2 + 2 + N; i++)
+@@ -745,6 +923,7 @@ lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+     }
+ 
+   DEBUG_PRINTF (DEBUG_LEVEL >= 2, "%s", "call many_prove");
++  _iwmc_tbox_absorb (hash, "IWMC-LNP22-h-v1", h, NULL, Rq);
+   lnp_quad_many_prove (hash, tB, c, z1, z21, hint, s1, m, s2, tA2, A1, A2prime,
+                        Bprime, R2prime_sz, r1prime_sz, lambda / 2 + 2 + N,
+                        seed_cont2, quad);
+@@ -839,6 +1018,8 @@ lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+                  polymat_t Ps, polymat_t Pm, polyvec_t f, polymat_t Ds,
+                  polymat_t Dm, polyvec_t u, const lnp_tbox_params_t params)
+ {
++  if (!_iwmc_selector_inputs_ok (Es, Em, v, Ps, Pm, f, params)) return 0;
++
+   abdlop_params_srcptr tbox = params->tbox;
+   abdlop_params_srcptr quad_eval = params->quad_eval->quad_eval;
+   const unsigned int Z = params->Z;
+@@ -884,7 +1065,7 @@ lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+   spolymat_t R2t;
+   spolyvec_t r1t;
+   poly_t r0t;
+-  uint8_t hash0[32];
++  uint8_t hashr[32];
+   polymat_ptr oEs[Z];
+   polymat_ptr oEm[Z];
+   polyvec_ptr ov[Z];
+@@ -1113,14 +1294,22 @@ lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+   r0prime_sz[i] = r0primei;
+   poly_set_zero (r0prime_sz[i]);
+   coeff = poly_get_coeff (r0prime_sz[i], 0);
+-  int_set_i64 (coeff, -1);
++  /* With nprime == 0 there is no beta4 term, so (beta - o(beta)) / 2 is zero
++   * and this equation must degenerate to the tautology 0 == 0.  Keeping the
++   * constant -1 makes it unsatisfiable and rejects every nprime == 0 target. */
++  int_set_i64 (coeff, nprime > 0 ? -1 : 0);
+ 
+   /* check norm bounds on z3, z4 */
+   b = _lnp_tbox_check_z34 (hash, z3, z4, tB, Es, Em, v, Ps, Pm, f, Ds, Dm, u,
+                            params);
+   if (b != 1)
+-    goto ret;
+-  memcpy (hash0, hash, 32); // save this level of FS hash for later
++    {
++      fprintf (stderr, "IWMC nprime0 trace: z34 check failed\n");
++      goto ret;
++    }
++  memcpy (hashr, hash, 32); /* R/Rprime seed predates z3,z4. */
++  _iwmc_tbox_absorb (hash, "IWMC-LNP22-z34-v1",
++                      nex > 0 ? z3 : NULL, nprime > 0 ? z4 : NULL, Rq);
+ 
+   /* check if h's coeffs 0 and d/2 are zero. */
+   b = 0;
+@@ -1130,10 +1319,16 @@ lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+ 
+       coeff = poly_get_coeff (poly, 0);
+       if (int_eqzero (coeff) != 1)
+-        goto ret;
++        {
++          fprintf (stderr, "IWMC nprime0 trace: h constant coefficient failed\n");
++          goto ret;
++        }
+       coeff = poly_get_coeff (poly, d / 2);
+       if (int_eqzero (coeff) != 1)
+-        goto ret;
++        {
++          fprintf (stderr, "IWMC nprime0 trace: h midpoint coefficient failed\n");
++          goto ret;
++        }
+     }
+ 
+   /* tB = (tB_,tg,t) */
+@@ -1193,7 +1388,7 @@ lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+     {
+       __schwartz_zippel_accumulate_upsilon (
+           R2prime_sz, r1prime_sz, r0prime_sz, R2prime_sz2, r1prime_sz2,
+-          r0prime_sz2, R2t, r1t, r0t, hash, M + 2 * (d - 1), params);
++          r0prime_sz2, R2t, r1t, r0t, hash, M + 2 * (d - 1) + 1, params);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_verify_sz_upsilon);
+   STOPWATCH_START (stopwatch_lnp_tbox_verify_sz_bin, "lnp_tbox_verify_sz_bin");
+@@ -1202,7 +1397,7 @@ lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+       __schwartz_zippel_accumulate_bin (R2prime_sz, r1prime_sz, r0prime_sz,
+                                         R2prime_sz2, r1prime_sz2, r0prime_sz2,
+                                         R2t, r1t, r0t, Ps, Pm, f, oPs, oPm, of,
+-                                        hash, M + 2 * (d - 1) + 1, params);
++                                        hash, M + 2 * (d - 1) + 2, params);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_verify_sz_bin);
+   STOPWATCH_START (stopwatch_lnp_tbox_verify_sz_l2, "lnp_tbox_verify_sz_l2");
+@@ -1211,7 +1406,7 @@ lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+       __schwartz_zippel_accumulate_l2 (R2prime_sz, r1prime_sz, r0prime_sz,
+                                        R2prime_sz2, r1prime_sz2, r0prime_sz2,
+                                        R2t, r1t, r0t, Es, Em, v, oEs, oEm, ov,
+-                                       hash, M + 2 * (d - 1) + 2, params);
++                                       hash, M + 2 * (d - 1) + 3, params);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_verify_sz_l2);
+   STOPWATCH_START (stopwatch_lnp_tbox_verify_sz_z4, "lnp_tbox_verify_sz_z4");
+@@ -1220,7 +1415,7 @@ lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+       __schwartz_zippel_accumulate_z4 (R2prime_sz, r1prime_sz, r0prime_sz,
+                                        R2prime_sz2, r1prime_sz2, r0prime_sz2,
+                                        R2t, r1t, r0t, Ds, Dm, u, oDs, oDm, z4,
+-                                       hash0, M + 2 * (d - 1) + 2 + Z, params);
++                                       hash, hashr, M + 2 * (d - 1) + 3 + Z, params);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_verify_sz_z4);
+   STOPWATCH_START (stopwatch_lnp_tbox_verify_sz_z3, "lnp_tbox_verify_sz_z3");
+@@ -1229,7 +1424,7 @@ lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+       __schwartz_zippel_accumulate_z3 (
+           R2prime_sz, r1prime_sz, r0prime_sz, R2prime_sz2, r1prime_sz2,
+           r0prime_sz2, R2t, r1t, r0t, Es, Em, v, oEs, oEm, Ps, Pm, f, oPs, oPm,
+-          z3, hash0, M + 2 * (d - 1) + 2 + Z + 256, params);
++          z3, hash, hashr, M + 2 * (d - 1) + 3 + Z + 256, params);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_verify_sz_z3);
+ 
+@@ -1278,11 +1473,15 @@ lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+       r0prime_sz[i] = r0[i - off];
+     }
+ 
++  _iwmc_tbox_absorb (hash, "IWMC-LNP22-h-v1", h, NULL, Rq);
+   b = lnp_quad_many_verify (hash, c, z1, z21, hint, tA1, tB, A1, A2prime,
+                             Bprime, R2prime_sz, r1prime_sz, r0prime_sz,
+                             lambda / 2 + 2 + N, quad);
+   if (b != 1)
+-    goto ret;
++    {
++      fprintf (stderr, "IWMC nprime0 trace: quad-many verification failed\n");
++      goto ret;
++    }
+ 
+   b = 1;
+ ret:
+@@ -1423,12 +1622,17 @@ _lnp_tbox_compute_z34 (uint8_t hash[32], polyvec_t tB, polyvec_t z3,
+   polyvec_alloc (z3_, Rq, 256 / d);
+   polyvec_alloc (z4_, Rq, 256 / d);
+   polyvec_alloc (tmp_polyvec, Rq, MAX (nex, nprime));
++  polyvec_set_zero (z3_);
++  polyvec_set_zero (z4_);
+ 
+   /* s1 = s1_,upsilon, m = m_,y3_,y4_,beta */
+   polyvec_get_subvec (s1_, s1, 0, m1, 1);
+   if (l > 0)
+     polyvec_get_subvec (m_, m, 0, l, 1);
+-  polyvec_get_subvec (beta, m, l + (256 / d) * 2, 1, 1);
++  polyvec_get_subvec (beta, m,
++                      l + (nex > 0 ? 256 / d : 0)
++                          + (nprime > 0 ? 256 / d : 0),
++                      1, 1);
+   polyvec_set_zero (beta);
+ 
+   polyvec_get_subvec (s21, s2, 0, m2 - kmsis, 1);
+@@ -1496,6 +1700,8 @@ _lnp_tbox_compute_z34 (uint8_t hash[32], polyvec_t tB, polyvec_t z3,
+               polyvec_addmul (subv, Pm, m_, 0);
+               polyvec_fromcrt (subv);
+             }
++          if (_iwmc_selecting (params))
++            _iwmc_binary_values (subv, s1_, m_, params);
+         }
+       if (Z > 0)
+         {
+@@ -1524,6 +1730,8 @@ _lnp_tbox_compute_z34 (uint8_t hash[32], polyvec_t tB, polyvec_t z3,
+                 {
+                   polyvec_addmul (subv, Em[i], m_, 0);
+                 }
++              if (_iwmc_selecting (params))
++                _iwmc_norm_values (subv, s1_, i, params);
+               polyvec_fromcrt (subv);
+             }
+ 
+@@ -2592,6 +2800,13 @@ __schwartz_zippel_accumulate_bin (spolymat_ptr R2i[], spolyvec_ptr r1i[],
+   spolyvec_ptr r1tptr[1];
+   poly_ptr r0tptr[1];
+ 
++
++  if (_iwmc_selecting (params))
++    {
++      _iwmc_selector_binary_equation (R2i,r1i,r0i,R2i2,r1i2,r0i2,
++                                      R2t,r1t,r0t,seed,dom,params);
++      return;
++    }
+   polyvec_alloc (tmp_polyvec, Rq, nbin);
+   polyvec_alloc (tmp_polyvec2, Rq, nbin);
+   polyvec_alloc (tmp_polyvec3, Rq, MAX (m1, l));
+@@ -2801,6 +3016,13 @@ __schwartz_zippel_accumulate_l2 (spolymat_ptr R2i[], spolyvec_ptr r1i[],
+   for (i = 0; i < Z; i++)
+     nelems = MAX (nelems, ni[i]);
+ 
++
++  if (_iwmc_selecting (params))
++    {
++      _iwmc_selector_norm_equations (R2i,r1i,r0i,R2i2,r1i2,r0i2,
++                                     R2t,r1t,r0t,seed,dom,params);
++      return;
++    }
+   polyvec_alloc (tmp_polyvec, Rq, nelems);
+   polyvec_alloc (tmp_polyvec3, Rq, MAX (m1, l));
+ 
+@@ -2988,7 +3210,7 @@ __schwartz_zippel_accumulate_l2 (spolymat_ptr R2i[], spolyvec_ptr r1i[],
+       r0tptr[0] = r0t;
+ 
+       __schwartz_zippel_accumulate2 (R2i, r1i, r0i, R2i2, r1i2, r0i2, R2tptr,
+-                                     r1tptr, r0tptr, 1, seed, dom,
++                                     r1tptr, r0tptr, 1, seed, dom + i,
+                                      params->quad_eval);
+     }
+ 
+@@ -3003,7 +3225,7 @@ __schwartz_zippel_accumulate_z4 (spolymat_ptr R2i[], spolyvec_ptr r1i[],
+                                  spolymat_ptr R2t, spolyvec_ptr r1t,
+                                  poly_ptr r0t, polymat_t Ds, polymat_t Dm,
+                                  polyvec_t u, polymat_t oDs, polymat_t oDm,
+-                                 polyvec_t z4, const uint8_t seed[32],
++                                 polyvec_t z4, const uint8_t seed[32], const uint8_t rseed[32],
+                                  uint32_t dom, const lnp_tbox_params_t params)
+ {
+   abdlop_params_srcptr tbox = params->tbox;
+@@ -3084,7 +3306,7 @@ __schwartz_zippel_accumulate_z4 (spolymat_ptr R2i[], spolyvec_ptr r1i[],
+ 
+   for (i = 0; i < 256; i++)
+     {
+-      _expand_Rprime_i (Rprimei, nprime * d, i, seed);
++      _expand_Rprime_i (Rprimei, nprime * d, i, rseed);
+ 
+       for (k = 0; k < lambda; k++)
+         {
+@@ -3136,7 +3358,7 @@ __schwartz_zippel_accumulate_z4 (spolymat_ptr R2i[], spolyvec_ptr r1i[],
+   INTMAT_T (Rprime, 256, nprime * d, 1);
+   for (i = 0; i < 256; i++)
+     {
+-      _expand_Rprime_i (Rprimei, nprime * d, i, seed);
++      _expand_Rprime_i (Rprimei, nprime * d, i, rseed);
+       for (j = 0; j < nprime * d; j++)
+         RPRIME[i * (nprime * d) + j] = Rprimei[j];
+     }
+@@ -3301,7 +3523,7 @@ __schwartz_zippel_accumulate_z3 (
+     spolymat_ptr R2t, spolyvec_ptr r1t, poly_ptr r0t, polymat_ptr Es[],
+     polymat_ptr Em[], polyvec_ptr v[], polymat_ptr oEs[], polymat_ptr oEm[],
+     polymat_t Ps, polymat_t Pm, polyvec_t f, polymat_t oPs, polymat_t oPm,
+-    polyvec_t z3, const uint8_t seed[32], uint32_t dom,
++    polyvec_t z3, const uint8_t seed[32], const uint8_t rseed[32], uint32_t dom,
+     const lnp_tbox_params_t params)
+ {
+   abdlop_params_srcptr tbox = params->tbox;
+@@ -3331,7 +3553,7 @@ __schwartz_zippel_accumulate_z3 (
+   spolyvec_ptr r1tptr[1];
+   poly_ptr r0tptr[1];
+   int_ptr chal, acc;
+-  polymat_t mat, vRPs, vRPm, vRpol;
++  polymat_t vRPs, vRPm, vRpol;
+   polyvec_t subv1, subv2;
+   int_ptr coeff1, coeff2;
+   poly_ptr poly, poly2, poly3;
+@@ -3361,7 +3583,7 @@ __schwartz_zippel_accumulate_z3 (
+   // printf ("V:\n");
+   // intmat_dump (V);
+ 
+-  polymat_alloc (mat, Rq, nex, MAX (m1, l));
++  /* Unused legacy dense mat omitted. */
+   polymat_alloc (vRpol, Rq, lambda, nex);
+   polymat_alloc (vRPs, Rq, lambda, m1);
+   if (l > 0)
+@@ -3369,7 +3591,7 @@ __schwartz_zippel_accumulate_z3 (
+ 
+   for (i = 0; i < Z; i++)
+     {
+-      if (Es != NULL && Es[i] != NULL)
++      if ((Es != NULL && Es[i] != NULL) || _iwmc_selecting (params))
+         {
+           vREsi[i] = _alloc (sizeof (polymat_t));
+           polymat_alloc (vREsi[i], Rq, lambda, m1);
+@@ -3406,7 +3628,7 @@ __schwartz_zippel_accumulate_z3 (
+ 
+   for (i = 0; i < 256; i++)
+     {
+-      _expand_R_i (Ri, nex * d, i, seed);
++      _expand_R_i (Ri, nex * d, i, rseed);
+ 
+       for (k = 0; k < lambda; k++)
+         {
+@@ -3515,7 +3737,7 @@ __schwartz_zippel_accumulate_z3 (
+         }
+     }
+ 
+-  if (Ps != NULL)
++  if (Ps != NULL || _iwmc_selecting (params))
+     {
+       // XXXpolymat_get_submat (subm, mat, 0, 0, nbin, m1, 1, 1);
+       // XXXpolymat_auto (subm, Ps);
+@@ -3526,11 +3748,14 @@ __schwartz_zippel_accumulate_z3 (
+           polyvec_get_subvec (subv1, subv1, 0, nbin, 1);
+           polymat_get_row (subv2, vRPs, k); // correct
+ 
+-          polyvec_mul2 (subv2, subv1, oPs);
++          if (_iwmc_selecting (params))
++                _iwmc_binary_transpose (subv2, subv1, 0, params);
++              else
++                polyvec_mul2 (subv2, subv1, oPs);
+         }
+     }
+ 
+-  if (l > 0 && Pm != NULL)
++  if (l > 0 && (Pm != NULL || _iwmc_selecting (params)))
+     {
+       // XXXpolymat_get_submat (subm, mat, 0, 0, nbin, l, 1, 1);
+       // XXXpolymat_auto (subm, Pm);
+@@ -3541,14 +3766,17 @@ __schwartz_zippel_accumulate_z3 (
+           polyvec_get_subvec (subv1, subv1, 0, nbin, 1);
+           polymat_get_row (subv2, vRPm, k); // correct
+ 
+-          polyvec_mul2 (subv2, subv1, oPm);
++          if (_iwmc_selecting (params))
++                _iwmc_binary_transpose (subv2, subv1, 1, params);
++              else
++                polyvec_mul2 (subv2, subv1, oPm);
+         }
+     }
+ 
+   off = nbin;
+   for (i = 0; i < Z; i++)
+     {
+-      if (Es != NULL && Es[i] != NULL)
++      if ((Es != NULL && Es[i] != NULL) || _iwmc_selecting (params))
+         {
+           // XXXpolymat_get_submat (subm, mat, 0, 0, ni[i], m1, 1, 1);
+           // XXXpolymat_auto (subm, Es[i]);
+@@ -3560,7 +3788,10 @@ __schwartz_zippel_accumulate_z3 (
+               polymat_get_row (subv2, vREsi[i], k);
+ 
+               // XXXpolyvec_mul2 (subv2, subv1, subm);
+-              polyvec_mul2 (subv2, subv1, oEs[i]);
++              if (_iwmc_selecting (params))
++                _iwmc_norm_transpose (subv2, subv1, i, params);
++              else
++                polyvec_mul2 (subv2, subv1, oEs[i]);
+             }
+         }
+       off += ni[i];
+@@ -3606,7 +3837,7 @@ __schwartz_zippel_accumulate_z3 (
+           poly = spolymat_insert_elem (R2t, is1 + 1 + 2 * i, ibeta);
+           poly2 = spolymat_insert_elem (R2t, is1 + 1 + 2 * i, ibeta + 1);
+ 
+-          if (Ps != NULL)
++          if (Ps != NULL || _iwmc_selecting (params))
+             {
+               poly3 = polymat_get_elem (vRPs, k, i);
+               poly_set (poly2, poly3);
+@@ -3617,7 +3848,7 @@ __schwartz_zippel_accumulate_z3 (
+             }
+           for (j = 0; j < Z; j++)
+             {
+-              if (Es != NULL && Es[j] != NULL)
++              if ((Es != NULL && Es[j] != NULL) || _iwmc_selecting (params))
+                 {
+                   poly3 = polymat_get_elem (vREsi[j], k, i);
+                   poly_add (poly2, poly2, poly3, 0);
+@@ -3643,7 +3874,7 @@ __schwartz_zippel_accumulate_z3 (
+           poly = spolymat_insert_elem (R2t, im + 1 + 2 * i, ibeta);
+           poly2 = spolymat_insert_elem (R2t, im + 1 + 2 * i, ibeta + 1);
+ 
+-          if (l > 0 && Pm != NULL)
++          if (l > 0 && (Pm != NULL || _iwmc_selecting (params)))
+             {
+               poly3 = polymat_get_elem (vRPm, k, i);
+               poly_set (poly2, poly3);
+@@ -3672,7 +3903,7 @@ __schwartz_zippel_accumulate_z3 (
+ 
+       r1tptr[0] = r1t;
+ 
+-      for (i = 0; i < loff4; i++)
++      for (i = 0; i < loff3; i++)
+         {
+           poly = spolyvec_insert_elem (r1t, iy3 + 1 + 2 * i);
+           for (j = 0; j < d; j++)
+@@ -3754,10 +3985,10 @@ __schwartz_zippel_accumulate_z3 (
+   if (l > 0)
+     polymat_free (vRPm);
+   polymat_free (vRpol);
+-  polymat_free (mat);
++  /* No legacy dense mat to free. */
+   for (i = 0; i < Z; i++)
+     {
+-      if (Es != NULL && Es[i] != NULL)
++      if ((Es != NULL && Es[i] != NULL) || _iwmc_selecting (params))
+         {
+           polymat_free (vREsi[i]);
+           _free (vREsi[i], sizeof (polymat_t));
+diff --git a/src/lnp.c b/src/lnp.c
+index 2c909e5..8df08a9 100644
+--- a/src/lnp.c
++++ b/src/lnp.c
+@@ -1546,3 +1546,5 @@ lnp_verifier_clear (lnp_verifier_state_t state)
+   _lnp_clear (state->state);
+   DEBUG_PRINTF (DEBUG_PRINT_FUNCTION_RETURN, "%s end", __func__);
+ }
++
++#include "iwmc-proofio.inc"

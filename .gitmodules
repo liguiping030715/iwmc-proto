@@ -1,0 +1,6 @@
+[submodule "third_party/HElib"]
+	path = third_party/HElib
+	url = https://github.com/homenc/HElib.git
+[submodule "third_party/lazer"]
+	path = third_party/lazer
+	url = https://github.com/lazer-crypto/lazer.git

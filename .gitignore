@@ -1,0 +1,15 @@
+build/
+install/
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.log
+*.bak
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
