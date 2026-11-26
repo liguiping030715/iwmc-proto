@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(iwmc_certbgv_kernel LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(helib CONFIG REQUIRED)
+add_executable(certbgv_kernel certbgv_kernel.cpp)
+target_link_libraries(certbgv_kernel PRIVATE helib)
+target_compile_options(certbgv_kernel PRIVATE -O2 -Wall -Wextra)

@@ -1,0 +1,8 @@
+{
+"status":"PASS",
+"states66":66,
+"random_batch":true,
+"eager":{"tensor":10,"effective_relinearizations":10,"ms":458.689},
+"lazy":{"tensor":10,"effective_relinearizations":1,"raw_three_component_seen":true,"ms":62.261},
+"rejections":{"primeSet_mismatch":true,"empty_ciphertext":true}
+}

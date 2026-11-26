@@ -1,0 +1,12 @@
+{
+  "evidence": "aggregation-correctness.json",
+  "status": "PASS",
+  "tests": [
+    "ordinary tensor/square",
+    "self alias",
+    "66 state representatives",
+    "random full SIMD",
+    "primeSet mismatch rejected",
+    "empty ciphertext rejected"
+  ]
+}

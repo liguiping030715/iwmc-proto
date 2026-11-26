@@ -1,0 +1,17 @@
+{
+  "algebraic_bounds": [
+    "A_tensor <= A_C*A_D",
+    "A_raw_aggregate <= sum |w_i| A_i^2"
+  ],
+  "certified_setup": {
+    "B_error": "2^20",
+    "B_sk": "2^12",
+    "ks_matrix": "one s^2->s matrix, three columns"
+  },
+  "not_instantiated": [
+    "certified B_r,B_e0,B_e1 for every fresh client ciphertext",
+    "uniform digit/rounding recurrence through special-prime mod-down"
+  ],
+  "prohibition": "Observed timing, HElib noiseBound and bitCapacity are not used as universal bounds.",
+  "status": "UNVERIFIED"
+}

@@ -1,0 +1,9 @@
+{
+  "eager_effective_relinearizations": 10,
+  "fixed_normal_prime_set": "context.getCtxtPrimes()",
+  "lazy_effective_relinearizations": 1,
+  "no_auto_prime_selection_in_tensor": true,
+  "raw_component_count": 3,
+  "status": "PASS",
+  "tensor_products": 10
+}

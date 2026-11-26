@@ -1,0 +1,18 @@
+{
+  "base_commits": {
+    "certbgv": "a5bf626afa7b1773bcc47420d22a52b11865cc50",
+    "helib": "3e337a66a91a92d49de6a9505340826b0eb71081",
+    "jointpoly": "79316098f4726274b0727b5a09bee68e80923971",
+    "main": "74213d5f47ce6072f986a78e6b434b91de9b2cef"
+  },
+  "files": {
+    "iwmc_he_core.hpp": "aefc898d64460eea48f0e7d470f8834704c9a639119725347dd11dd65b575872",
+    "stage5/certbgv-kernel/helib-certbgv-kernel.patch": "e03f378e11cb3e56f923293a39b60f087b724ff733f0c66698b1ff4765e0067b",
+    "stage5/certbgv-kernel/source/certbgv_kernel.cpp": "688cbd661fe838f9024c3b8dc2228f9e4b38d5d5b3b3d428f783c9382a4c02e4",
+    "stage5/certbgv/f1-cert-num/source/num_min.cpp": "fcecc728e3ffab302f385003c9a2ef617a3503a0a377f4085b9d04600f4b6fa2",
+    "stage5/certbgv/iwmc-fixed/canonical-plaintext-lift.md": "b731d9740cec4cfefcad328eddece983554cf965f37a38752b6f1f4be75351b4",
+    "stage5/jointpoly-d5/e0/source/e0_jointpoly.cpp": "59eb93f8bbd202b6a9ef292479ad9bb4ee709595762285bc9beda86ae97775d7"
+  },
+  "isolation": "HElib overlay is outside the Git worktree; its sole source diff is helib-certbgv-kernel.patch.",
+  "status": "PASS"
+}

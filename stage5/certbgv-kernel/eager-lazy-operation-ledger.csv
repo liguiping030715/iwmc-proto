@@ -1,0 +1,3 @@
+strategy,tensor_products,relinearize_api_calls,effective_relinearizations,key_switches,mod_up,mod_down,time_ms
+eager,10,10,10,10,10,10,458.689
+lazy,10,1,1,1,1,1,62.261

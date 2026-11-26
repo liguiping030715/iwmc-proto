@@ -1,0 +1,3 @@
+strategy,universal_noise_status,trace_exact_status,conclusion
+eager,UNVERIFIED,not exported,no signed universal comparison
+lazy,UNVERIFIED,not exported,fewer key switches; no claimed lower bound
