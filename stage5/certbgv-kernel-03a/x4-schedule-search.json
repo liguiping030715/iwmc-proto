@@ -1,0 +1,25 @@
+{
+  "all_paths_file": "x4-universal-bounds.csv",
+  "best_path": {
+    "A_x": "28762873298153",
+    "A_x2": "52825262256",
+    "A_x4": "2790509271156992187157",
+    "Q_x4": "77309284064132620144178010480046261707713230389125893695912017921",
+    "align_multiplier_L": 37,
+    "align_multiplier_V": 1,
+    "align_target": 74,
+    "factor_x": 74,
+    "factor_x2": 86,
+    "margin_numerator_Q_minus_6A": "77309284064132620144178010480046261707713213646070266753958894979",
+    "strict_condition": true,
+    "x2_level": 9,
+    "x4_level": 9,
+    "x_level": 10
+  },
+  "fixed_normal_prime_prefixes": true,
+  "routes_examined": 56,
+  "runtime_execution": "PASS",
+  "scalar_strategy": "stock correction-factor path for inv2, then explicit fixed factor alignment",
+  "scope": "two-component, conditional W_valid and F_Setup-hybrid only",
+  "status": "NON-VACUOUS"
+}

@@ -1,0 +1,291 @@
+{
+  "B_error": 1048576,
+  "B_sk": 4096,
+  "N": 16384,
+  "levels": [
+    {
+      "B_ks": "1",
+      "B_round": "6477586432",
+      "Q": "17075888025763841",
+      "digits": [
+        {
+          "D_bound": "139885674707057377280",
+          "digit": [
+            6,
+            7
+          ],
+          "modulus": "17075888025763841",
+          "retained": [
+            6
+          ]
+        },
+        {
+          "D_bound": "0",
+          "digit": [
+            8,
+            9
+          ],
+          "modulus": "1",
+          "retained": []
+        },
+        {
+          "D_bound": "0",
+          "digit": [
+            10,
+            11
+          ],
+          "modulus": "1",
+          "retained": []
+        }
+      ],
+      "level_last_index": 6,
+      "prime_indices": [
+        6
+      ],
+      "status": "CONDITIONAL: fixed retained-digit support and certified error norm"
+    },
+    {
+      "B_ks": "471934244371483",
+      "B_round": "6477586432",
+      "Q": "279570047258462362409697678458881",
+      "digits": [
+        {
+          "D_bound": "2290237827141323672860243381935144960",
+          "digit": [
+            6,
+            7
+          ],
+          "modulus": "279570047258462362409697678458881",
+          "retained": [
+            6,
+            7
+          ]
+        },
+        {
+          "D_bound": "0",
+          "digit": [
+            8,
+            9
+          ],
+          "modulus": "1",
+          "retained": []
+        },
+        {
+          "D_bound": "0",
+          "digit": [
+            10,
+            11
+          ],
+          "modulus": "1",
+          "retained": []
+        }
+      ],
+      "level_last_index": 7,
+      "prime_indices": [
+        6,
+        7
+      ],
+      "status": "CONDITIONAL: fixed retained-digit support and certified error norm"
+    },
+    {
+      "B_ks": "471934244371483",
+      "B_round": "6477586432",
+      "Q": "4596852585800067356049569657199862860600636866561",
+      "digits": [
+        {
+          "D_bound": "2290237827141323672860243381935144960",
+          "digit": [
+            6,
+            7
+          ],
+          "modulus": "279570047258462362409697678458881",
+          "retained": [
+            6,
+            7
+          ]
+        },
+        {
+          "D_bound": "134697607101163765760",
+          "digit": [
+            8,
+            9
+          ],
+          "modulus": "16442578991841281",
+          "retained": [
+            8
+          ]
+        },
+        {
+          "D_bound": "0",
+          "digit": [
+            10,
+            11
+          ],
+          "modulus": "1",
+          "retained": []
+        }
+      ],
+      "level_last_index": 8,
+      "prime_indices": [
+        6,
+        7,
+        8
+      ],
+      "status": "CONDITIONAL: fixed retained-digit support and certified error norm"
+    },
+    {
+      "B_ks": "938735336391189",
+      "B_round": "6477586432",
+      "Q": "77309284064132620144178010480046261707713230389125893695912017921",
+      "digits": [
+        {
+          "D_bound": "2290237827141323672860243381935144960",
+          "digit": [
+            6,
+            7
+          ],
+          "modulus": "279570047258462362409697678458881",
+          "retained": [
+            6,
+            7
+          ]
+        },
+        {
+          "D_bound": "2265327281172838174248463209102049280",
+          "digit": [
+            8,
+            9
+          ],
+          "modulus": "276529209127543722442439356579841",
+          "retained": [
+            8,
+            9
+          ]
+        },
+        {
+          "D_bound": "0",
+          "digit": [
+            10,
+            11
+          ],
+          "modulus": "1",
+          "retained": []
+        }
+      ],
+      "level_last_index": 9,
+      "prime_indices": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "CONDITIONAL: fixed retained-digit support and certified error norm"
+    },
+    {
+      "B_ks": "938735336391189",
+      "B_round": "6477586432",
+      "Q": "1379965494480309376768250937418000328622104418811625204890409444117146815273369601",
+      "digits": [
+        {
+          "D_bound": "2290237827141323672860243381935144960",
+          "digit": [
+            6,
+            7
+          ],
+          "modulus": "279570047258462362409697678458881",
+          "retained": [
+            6,
+            7
+          ]
+        },
+        {
+          "D_bound": "2265327281172838174248463209102049280",
+          "digit": [
+            8,
+            9
+          ],
+          "modulus": "276529209127543722442439356579841",
+          "retained": [
+            8,
+            9
+          ]
+        },
+        {
+          "D_bound": "146226646225371791360",
+          "digit": [
+            10,
+            11
+          ],
+          "modulus": "17849932400558081",
+          "retained": [
+            10
+          ]
+        }
+      ],
+      "level_last_index": 10,
+      "prime_indices": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "CONDITIONAL: fixed retained-digit support and certified error norm"
+    },
+    {
+      "B_ks": "1418280150139663",
+      "B_round": "6477586432",
+      "Q": "21961904470544639726517095588111526497400114866860304724487358793014333711012347064281060165550081",
+      "digits": [
+        {
+          "D_bound": "2290237827141323672860243381935144960",
+          "digit": [
+            6,
+            7
+          ],
+          "modulus": "279570047258462362409697678458881",
+          "retained": [
+            6,
+            7
+          ]
+        },
+        {
+          "D_bound": "2265327281172838174248463209102049280",
+          "digit": [
+            8,
+            9
+          ],
+          "modulus": "276529209127543722442439356579841",
+          "retained": [
+            8,
+            9
+          ]
+        },
+        {
+          "D_bound": "2327170967893767027322850457755320320",
+          "digit": [
+            10,
+            11
+          ],
+          "modulus": "284078487291719607827496393768961",
+          "retained": [
+            10,
+            11
+          ]
+        }
+      ],
+      "level_last_index": 11,
+      "prime_indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "CONDITIONAL: fixed retained-digit support and certified error norm"
+    }
+  ],
+  "p": 193,
+  "special_prime_product": "982101363813826031354285916161"
+}

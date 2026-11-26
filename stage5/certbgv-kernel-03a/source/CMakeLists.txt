@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(iwmc_certbgv_kernel_03a LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(helib CONFIG REQUIRED)
+add_executable(fixed_api_regression api_regression.cpp)
+target_link_libraries(fixed_api_regression PRIVATE helib)
+target_compile_options(fixed_api_regression PRIVATE -O2 -Wall -Wextra)

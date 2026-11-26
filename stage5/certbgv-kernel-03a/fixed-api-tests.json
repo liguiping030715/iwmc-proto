@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "factor_align": true,
+  "scalar_mul": true,
+  "add_fixed": true,
+  "sub_fixed": true,
+  "square_raw_three_component": true,
+  "relinearize_fixed": true,
+  "moddown_fixed": true,
+  "reject_noninvertible_factor": true,
+  "reject_empty_target": true,
+  "reject_special_target": true,
+  "x4_66_legal_states": true,
+  "x4_random_1024_slot_batch": true
+}

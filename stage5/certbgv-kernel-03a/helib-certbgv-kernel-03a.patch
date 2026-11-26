@@ -1,0 +1,164 @@
+--- /home/liguiping/iwmc-helib-v2.3.0/include/helib/Ctxt.h	2026-11-20 21:05:56.780364215 +0800
++++ /home/liguiping/iwmc-certbgv-kernel-helib/include/helib/Ctxt.h	2026-11-26 22:03:43.164197900 +0800
+@@ -1226,6 +1226,23 @@
+ 
+   // Higher-level multiply routines
+   void multiplyBy(const Ctxt& other);
++  //! Fixed-modulus tensor product for research/audit use. Both inputs must
++  //! already be at fixedSet with identical BGV metadata. It never chooses a
++  //! prime set from noise metadata and does not relinearize.
++  void multiplyByFixed(const Ctxt& other, const IndexSet& fixedSet);
++  //! Fixed-metadata BGV operations for the CertBGV research overlay. These
++  //! routines never select primes or factors from noise estimates.
++  void squareFixed(const IndexSet& fixedSet);
++  void factorAlignFixed(long targetFactor);
++  void scalarMulFixed(long scalar);
++  void addFixed(const Ctxt& other, long targetFactor);
++  void subFixed(const Ctxt& other, long targetFactor);
++  //! Read-only metadata accessor for fixed-schedule audit tests.
++  long getIntFactorFixed() const { return intFactor; }
++  //! Explicit BGV modulus switch to a caller-specified normal-prime set.
++  void modDownFixed(const IndexSet& targetSet);
++  //! Explicit relinearization followed by removal of all special primes.
++  void reLinearizeFixed(const IndexSet& targetSet, long keyIdx = 0);
+   void multiplyBy2(const Ctxt& other1, const Ctxt& other2);
+   void square() { multiplyBy(*this); }
+   void cube() { multiplyBy2(*this, *this); }
+--- /home/liguiping/iwmc-helib-v2.3.0/src/Ctxt.cpp	2026-11-20 21:05:56.788364210 +0800
++++ /home/liguiping/iwmc-certbgv-kernel-helib/src/Ctxt.cpp	2026-11-26 22:02:26.469817500 +0800
+@@ -1754,6 +1754,135 @@
+ // Higher-level multiply routines that include also modulus-switching
+ // and re-linearization
+ 
++void Ctxt::multiplyByFixed(const Ctxt& other, const IndexSet& fixedSet)
++{
++  HELIB_TIMER_START;
++  assertTrue(!this->isEmpty() && !other.isEmpty(),
++             "multiplyByFixed requires non-empty ciphertexts");
++  assertEq(&context, &other.context, "Context mismatch");
++  assertEq(&pubKey, &other.pubKey, "Public key mismatch");
++  assertTrue(!isCKKS() && !other.isCKKS(),
++             "multiplyByFixed is restricted to exact BGV");
++  assertEq(primeSet, fixedSet, "left ciphertext prime set is not fixedSet");
++  assertEq(other.primeSet, fixedSet, "right ciphertext prime set is not fixedSet");
++  assertEq(ptxtSpace, other.ptxtSpace, "Plaintext spaces incompatible");
++  assertEq(intFactor, other.intFactor, "intFactor mismatch requires explicit alignment");
++  Ctxt product(pubKey, ptxtSpace);
++  product.tensorProduct(*this, other);
++  *this = product;
++}
++
++void Ctxt::squareFixed(const IndexSet& fixedSet)
++{
++  Ctxt copy(*this);
++  multiplyByFixed(copy, fixedSet);
++}
++
++void Ctxt::factorAlignFixed(long targetFactor)
++{
++  assertTrue(!isEmpty() && !isCKKS(),
++             "factorAlignFixed requires non-empty BGV");
++  targetFactor = mcMod(targetFactor, ptxtSpace);
++  assertEq(NTL::GCD(intFactor, ptxtSpace),
++           1l,
++           "current intFactor is not invertible");
++  assertEq(NTL::GCD(targetFactor, ptxtSpace),
++           1l,
++           "target intFactor is not invertible");
++  const long e = NTL::MulMod(targetFactor,
++                             NTL::InvMod(intFactor, ptxtSpace),
++                             ptxtSpace);
++  // mulIntFactor scales every ciphertext part by balRem(e,p), updates the
++  // BGV correction factor, and leaves the represented logical plaintext
++  // unchanged. It does not alter the prime set.
++  mulIntFactor(e);
++  assertEq(intFactor, targetFactor, "factorAlignFixed factor mismatch");
++}
++
++void Ctxt::scalarMulFixed(long scalar)
++{
++  assertTrue(!isEmpty() && !isCKKS(),
++             "scalarMulFixed requires non-empty BGV");
++  scalar = mcMod(scalar, ptxtSpace);
++  assertTrue(scalar != 0,
++             "scalarMulFixed rejects zero to preserve ciphertext structure");
++  const long centered = balRem(scalar, ptxtSpace);
++  for (auto& part : parts)
++    part *= centered;
++  noiseBound *= std::abs(centered);
++}
++
++static void checkFixedAddInputs(const Ctxt& left,
++                                const Ctxt& right,
++                                long targetFactor)
++{
++  assertTrue(!left.isEmpty() && !right.isEmpty(),
++             "fixed addition requires non-empty ciphertexts");
++  assertEq(&left.getContext(), &right.getContext(), "Context mismatch");
++  assertEq(&left.getPubKey(), &right.getPubKey(), "Public key mismatch");
++  assertTrue(!left.isCKKS() && !right.isCKKS(),
++             "fixed addition is restricted to exact BGV");
++  assertEq(left.getPtxtSpace(), right.getPtxtSpace(),
++           "Plaintext spaces incompatible");
++  assertEq(left.getPrimeSet(), right.getPrimeSet(),
++           "fixed addition requires identical prime sets");
++  const long p = left.getPtxtSpace();
++  targetFactor = mcMod(targetFactor, p);
++  assertEq(NTL::GCD(targetFactor, p), 1l,
++           "target intFactor is not invertible");
++}
++
++void Ctxt::addFixed(const Ctxt& other, long targetFactor)
++{
++  checkFixedAddInputs(*this, other, targetFactor);
++  Ctxt alignedOther(other);
++  factorAlignFixed(targetFactor);
++  alignedOther.factorAlignFixed(targetFactor);
++  // Equal prime sets and factors make addCtxt take its direct part-addition
++  // path; it performs no modulus selection or factor optimization here.
++  addCtxt(alignedOther, false);
++  assertEq(intFactor,
++           mcMod(targetFactor, ptxtSpace),
++           "addFixed factor mismatch");
++}
++
++void Ctxt::subFixed(const Ctxt& other, long targetFactor)
++{
++  checkFixedAddInputs(*this, other, targetFactor);
++  Ctxt alignedOther(other);
++  factorAlignFixed(targetFactor);
++  alignedOther.factorAlignFixed(targetFactor);
++  addCtxt(alignedOther, true);
++  assertEq(intFactor,
++           mcMod(targetFactor, ptxtSpace),
++           "subFixed factor mismatch");
++}
++
++void Ctxt::modDownFixed(const IndexSet& targetSet)
++{
++  assertTrue(!isEmpty() && !isCKKS(), "modDownFixed requires non-empty BGV");
++  assertTrue(targetSet <= context.getCtxtPrimes(),
++             "modDownFixed target must contain only normal ciphertext primes");
++  assertTrue(targetSet <= primeSet,
++             "modDownFixed does not mod-up or select a new prime set");
++  assertTrue(!empty(targetSet), "modDownFixed target is empty");
++  modDownToSet(targetSet);
++  assertEq(primeSet, targetSet, "modDownFixed did not reach declared target");
++}
++
++void Ctxt::reLinearizeFixed(const IndexSet& targetSet, long keyIdx)
++{
++  assertTrue(!isEmpty() && !isCKKS(), "reLinearizeFixed requires non-empty BGV");
++  assertTrue(primeSet <= context.getCtxtPrimes(),
++             "reLinearizeFixed input must contain only normal ciphertext primes");
++  assertTrue(targetSet <= context.getCtxtPrimes(),
++             "reLinearizeFixed target must contain only normal ciphertext primes");
++  assertTrue(targetSet <= primeSet,
++             "reLinearizeFixed target must be a subset of the input prime set");
++  reLinearize(keyIdx);
++  modDownFixed(targetSet);
++}
++
+ void Ctxt::multiplyBy(const Ctxt& other)
+ {
+   HELIB_TIMER_START;

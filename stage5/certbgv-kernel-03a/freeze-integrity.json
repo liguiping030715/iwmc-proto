@@ -1,0 +1,11 @@
+{
+  "base_commit": "ecab2ef624bbdbc84883495fb36f933f545ffdd0",
+  "helib_commit": "3e337a66a91a92d49de6a9505340826b0eb71081",
+  "overlay_only": "/home/liguiping/iwmc-certbgv-kernel-helib",
+  "sha256": {
+    "stage5/certbgv-kernel-02/VERDICT.md": "da105a560cc1f37b5842dbff833c55a8c1d21b5b840ebde20b16339d4bf202b4",
+    "stage5/certbgv-kernel-03/VERDICT.md": "8fc72dc33b524f509cfb80706f97fdf664a833e4c1216be0826789dde9997c75",
+    "stage5/certbgv/f1-setup/actual-parameter-recovery.json": "b5d41bfdf785f32ee84e5f91160198e316076e2c4f5cb02c37b2141cfe8e41d0"
+  },
+  "status": "PASS"
+}
