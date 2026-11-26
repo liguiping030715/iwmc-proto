@@ -1,0 +1,2 @@
+status,reason
+NOT-RUN,Kernel-01 paired timing retained; Kernel-02 fixed cleanup wrapper is not implemented

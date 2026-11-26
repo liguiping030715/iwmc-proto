@@ -1,0 +1,3 @@
+strategy,A_bound,status
+eager,A_V_raw+10*B_relin,NON-VACUOUS-CONDITIONAL
+lazy,A_V_raw+B_relin,NON-VACUOUS-CONDITIONAL

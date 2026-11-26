@@ -1,0 +1,11 @@
+{
+  "candidate_preconditions": "two parts, exact BGV, fixed Q, post-relinearization explicit cleanup",
+  "rounding_bound_candidate": 6477586432,
+  "runtime_status": "NOT-RUN: Kernel-01 did not expose fixed cleanup wrapper",
+  "source_verified": [
+    "Ctxt.cpp:733-784 mod-up/key-switch",
+    "Ctxt.cpp:788-796 cleanup drops specials",
+    "Ctxt.cpp:465-558 scaleDownToSet"
+  ],
+  "status": "PARTIAL"
+}

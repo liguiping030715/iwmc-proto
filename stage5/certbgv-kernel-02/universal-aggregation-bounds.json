@@ -1,0 +1,18 @@
+{
+  "A_L": "2130348767969280",
+  "A_V_eager_bound": "per-square relin followed by sum; <= A_V_raw+10*B_relin",
+  "A_V_lazy": "453838587318824337856130097935",
+  "A_V_raw": "453838587318822919569502371840",
+  "A_fresh": "213034876796928",
+  "B_relin": "1418286627726095",
+  "Q_final_normal_only": "21961904470544639726517095588111526497400114866860304724487358793014333711012347064281060165550081",
+  "assumptions": [
+    "F_Setup-hybrid",
+    "W_valid fresh bounds",
+    "fixed Q and explicit post-relin cleanup",
+    "digit and two-part rounding preconditions"
+  ],
+  "margin_L_bits": 269.85705480680366,
+  "margin_V_lazy_bits": 222.2589718391831,
+  "status": "NON-VACUOUS-CONDITIONAL"
+}

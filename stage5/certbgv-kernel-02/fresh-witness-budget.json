@@ -1,0 +1,13 @@
+{
+  "A_fresh": "213034876796928",
+  "W_valid": {
+    "B_e0": 1048576,
+    "B_e1": 1048576,
+    "B_pk": 1048576,
+    "B_r": 1048576,
+    "B_sk": 4096
+  },
+  "honest_distribution": "UNPROVEN; these are explicit candidate witness limits, not a claim about stock sampler acceptance probability",
+  "log2_A_fresh": 47.59808296762057,
+  "status": "CERTIFIED-CONDITIONAL"
+}
