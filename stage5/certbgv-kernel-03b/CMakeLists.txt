@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(certbgv03b LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(helib CONFIG REQUIRED)
+add_executable(fixed_d5 fixed_d5.cpp)
+target_link_libraries(fixed_d5 PRIVATE helib)

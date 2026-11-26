@@ -1,0 +1,9 @@
+{
+  "runtime": {
+    "packed_66_states": true,
+    "schedule": "fixed-public",
+    "status": "PASS"
+  },
+  "status": "PASS",
+  "tested_schedule": "fixed_d5.cpp hard-coded node factors/levels from fixed-d5-schedule.json"
+}

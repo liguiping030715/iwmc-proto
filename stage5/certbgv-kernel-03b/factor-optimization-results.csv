@@ -1,0 +1,3 @@
+policy,description
+local,enumerate all F_193 targets at every add
+constant,nonzero coefficients use correction-factor multiplication

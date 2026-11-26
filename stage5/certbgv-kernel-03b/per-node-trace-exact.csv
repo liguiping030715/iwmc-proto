@@ -1,0 +1,2 @@
+status,reason
+NOT-CAPTURED,universal schedule is emitted; trace instrumentation was not enabled in this minimal execution harness

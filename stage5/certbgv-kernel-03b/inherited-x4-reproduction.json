@@ -1,0 +1,20 @@
+{
+  "source_sha256": "d9d7e3cca206b06edbd8ab8929e9703d3ee575a9bceaa11fcf81e843c0324a59",
+  "status": "PASS",
+  "x4": {
+    "A_x": "28762873298153",
+    "A_x2": "52825262256",
+    "A_x4": "2790509271156992187157",
+    "Q_x4": "77309284064132620144178010480046261707713230389125893695912017921",
+    "align_multiplier_L": 37,
+    "align_multiplier_V": 1,
+    "align_target": 74,
+    "factor_x": 74,
+    "factor_x2": 86,
+    "margin_numerator_Q_minus_6A": "77309284064132620144178010480046261707713213646070266753958894979",
+    "strict_condition": true,
+    "x2_level": 9,
+    "x4_level": 9,
+    "x_level": 10
+  }
+}

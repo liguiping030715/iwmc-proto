@@ -1,0 +1,41 @@
+{
+  "coverage": {
+    "linear_factor_targets": 192,
+    "multiplication_target_levels": "all prefixes below operands",
+    "x_y_levels": 6
+  },
+  "earliest_failure": null,
+  "final": {
+    "Q": "4596852585800067356049569657199862860600636866561",
+    "a": 23358512594556443285302630024956401,
+    "align": [
+      14,
+      21,
+      31,
+      50,
+      81,
+      1,
+      59,
+      46
+    ],
+    "decrypt_condition": true,
+    "deps": [
+      "g0",
+      "group1",
+      "group2",
+      "group3",
+      "group4",
+      "group5",
+      "group6",
+      "high_tail"
+    ],
+    "f": 77,
+    "l": 8,
+    "margin_Q_minus_6A": "4596852585799927204974002318540151044820487128155",
+    "name": "joint_output",
+    "op": "add-align",
+    "parts": 2
+  },
+  "method": "deterministic public greedy/Pareto-one-state-per-node search",
+  "result": "NON-VACUOUS"
+}
