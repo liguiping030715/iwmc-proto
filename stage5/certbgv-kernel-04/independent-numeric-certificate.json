@@ -1,0 +1,14 @@
+{
+  "A_out": "23358512594556443285302630024956401",
+  "B_extra_exact_numerator_over_6": "4596852585799927204974002318540151044820487128155/6",
+  "B_extra_floor": "766142097633321200829000386423358507470081188025",
+  "Q_minus_6A": "4596852585799927204974002318540151044820487128155",
+  "Q_out": "4596852585800067356049569657199862860600636866561",
+  "Q_out_mod_6": 5,
+  "criterion": "6*A<Q",
+  "minimum_absolute_margin": "4596852585799927204974002318540151044820487128155",
+  "minimum_absolute_margin_node": "joint_output",
+  "node_count": 33,
+  "scope": "ordinary BGV correctness only; not a threshold-decryption or flooding proof",
+  "status": "PASS"
+}

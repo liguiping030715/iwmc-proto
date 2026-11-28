@@ -1,0 +1,32 @@
+{
+  "cases": {
+    "break_inequality": {
+      "failures": [
+        [
+          "joint_output",
+          "margin-mismatch"
+        ]
+      ],
+      "rejected": true
+    },
+    "corrupt_margin": {
+      "failures": [
+        [
+          "joint_output",
+          "margin-mismatch"
+        ]
+      ],
+      "rejected": true
+    },
+    "inflate_A": {
+      "failures": [
+        [
+          "joint_output",
+          "margin-mismatch"
+        ]
+      ],
+      "rejected": true
+    }
+  },
+  "status": "PASS"
+}
