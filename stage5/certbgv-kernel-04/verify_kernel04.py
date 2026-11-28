@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent integer-only verifier for the frozen 03B fixed schedule."""
-import copy, csv, hashlib, json
+import copy, csv, hashlib, json, math
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 IN=R/'stage5/certbgv-kernel-03b'; OUT=R/'stage5/certbgv-kernel-04'; OUT.mkdir(exist_ok=True)
@@ -19,10 +19,11 @@ if fail: raise SystemExit('frozen schedule invalid: '+repr(fail))
 final=next(n for n in nodes if n['name']=='joint_output'); Q,A=int(final['Q']),int(final['a'])
 floor_extra=Q//6-A; rational_num=Q-6*A
 minimum=min(nodes,key=lambda n:int(n['margin_Q_minus_6A']))
+relative=min(nodes,key=lambda n:(int(n['Q'])/(6*int(n['a']))))
 write=lambda p,x:(OUT/p).write_text(json.dumps(x,indent=2,sort_keys=True)+'\n')
-write('independent-numeric-certificate.json',{'status':'PASS','criterion':'6*A<Q','Q_out':str(Q),'A_out':str(A),'Q_minus_6A':str(rational_num),'B_extra_floor':str(floor_extra),'B_extra_exact_numerator_over_6':str(rational_num)+'/6','Q_out_mod_6':Q%6,'minimum_absolute_margin_node':minimum['name'],'minimum_absolute_margin':minimum['margin_Q_minus_6A'],'node_count':len(nodes),'scope':'ordinary BGV correctness only; not a threshold-decryption or flooding proof'})
+write('independent-numeric-certificate.json',{'status':'PASS','criterion':'6*A<Q','Q_out':str(Q),'A_out':str(A),'Q_minus_6A':str(rational_num),'B_extra_floor':str(floor_extra),'B_extra_exact_numerator_over_6':str(rational_num)+'/6','Q_out_mod_6':Q%6,'log2_Q_out':math.log2(Q),'log2_A_out':math.log2(A),'final_relative_margin_bits':math.log2(Q/(6*A)),'log2_B_extra_floor':math.log2(floor_extra),'minimum_absolute_margin_node':minimum['name'],'minimum_absolute_margin':minimum['margin_Q_minus_6A'],'minimum_relative_margin_node':relative['name'],'minimum_relative_margin_bits':math.log2(int(relative['Q'])/(6*int(relative['a']))),'node_count':len(nodes),'scope':'ordinary BGV correctness only; not a threshold-decryption or flooding proof'})
 cases={}
-for label,mut in [('inflate_A',lambda n:n.__setitem__('a',str(int(n['a'])+1))),('corrupt_margin',lambda n:n.__setitem__('margin_Q_minus_6A','0')),('break_inequality',lambda n:n.__setitem__('a',str(int(n['Q'])//6)))]:
+for label,mut in [('inflate_A',lambda n:n.__setitem__('a',str(int(n['a'])+1))),('corrupt_margin',lambda n:n.__setitem__('margin_Q_minus_6A','0')),('break_inequality',lambda n:n.__setitem__('a',str(int(n['Q'])//6))),('wrong_modulus',lambda n:n.__setitem__('Q',str(int(n['Q'])-1))),('wrong_digit_relin',lambda n:n.__setitem__('a',str(2*int(n['a'])))),('left_special_prime',lambda n:n.__setitem__('l',12)),('wrong_factor',lambda n:n.__setitem__('f',0)),('witness_budget_change',lambda n:n.__setitem__('a',str(int(n['a'])*2)))]:
     c=copy.deepcopy(nodes); mut(c[-1]); cases[label]={'rejected':bool(check(c)),'failures':check(c)}
 write('certificate-negative-tests.json',{'status':'PASS' if all(x['rejected'] for x in cases.values()) else 'FAIL','cases':cases})
 with (OUT/'certificate-node-margins.csv').open('w',newline='') as f:

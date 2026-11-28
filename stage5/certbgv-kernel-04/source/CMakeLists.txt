@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(kernel04accept LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(helib CONFIG REQUIRED)
+add_executable(kernel04_acceptance acceptance.cpp)
+target_link_libraries(kernel04_acceptance PRIVATE helib)

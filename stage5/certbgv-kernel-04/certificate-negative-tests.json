@@ -26,6 +26,51 @@
         ]
       ],
       "rejected": true
+    },
+    "left_special_prime": {
+      "failures": [
+        [
+          "joint_output",
+          "invalid-level"
+        ]
+      ],
+      "rejected": true
+    },
+    "witness_budget_change": {
+      "failures": [
+        [
+          "joint_output",
+          "margin-mismatch"
+        ]
+      ],
+      "rejected": true
+    },
+    "wrong_digit_relin": {
+      "failures": [
+        [
+          "joint_output",
+          "margin-mismatch"
+        ]
+      ],
+      "rejected": true
+    },
+    "wrong_factor": {
+      "failures": [
+        [
+          "joint_output",
+          "invalid-factor"
+        ]
+      ],
+      "rejected": true
+    },
+    "wrong_modulus": {
+      "failures": [
+        [
+          "joint_output",
+          "margin-mismatch"
+        ]
+      ],
+      "rejected": true
     }
   },
   "status": "PASS"

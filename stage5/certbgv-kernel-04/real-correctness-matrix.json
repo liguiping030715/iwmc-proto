@@ -1,0 +1,10 @@
+{
+"status":"PASS",
+"states66":true,
+"random1024_batches":32,
+"random_ok":true,
+"edges":true,
+"reject_bad_primeSet":true,
+"reject_bad_intFactor":true,
+"reject_bad_structure":true
+}
