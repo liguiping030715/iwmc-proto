@@ -1,0 +1,4 @@
+route,ctct,relin_api,effective_relin,key_switch,mod_up,mod_down,factor_scales
+stock,30,30,30,30 (one s2-to-s matrix per relinearization),stock internal/dynamic; not instrumented,stock internal/dynamic; not instrumented,stock implicit
+eager,30,30,30,30 (same matrix),30 explicit relin paths,30 explicit cleanup paths,explicit fixed alignments
+lazy,30,21,21,21 (same matrix),21 explicit relin paths,scheduled fixed cleanup,explicit fixed alignments

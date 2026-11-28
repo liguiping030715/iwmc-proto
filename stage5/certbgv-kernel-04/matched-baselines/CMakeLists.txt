@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(matched LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(helib CONFIG REQUIRED)
+add_executable(matched_benchmark benchmark.cpp)
+target_link_libraries(matched_benchmark PRIVATE helib)
