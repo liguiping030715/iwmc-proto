@@ -1,0 +1,6 @@
+route,p,d,m,q_bits_requested,l,status,capacity_bits,security_bits,note
+B,7,2,300,90,3,FAIL,-159,0,documented example exhausts noise
+U,7,2,300,120,3,PASS,19,0,reparameterized only
+B,7,2,300,120,3,PASS,19,0,reparameterized only
+U,193,1,21845,300,1,PASS,57,130.345,native compatibility only
+B,193,1,21845,300,1,FAIL,,,source supports bivariate only for p<=31

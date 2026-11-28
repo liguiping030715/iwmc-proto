@@ -1,0 +1,10 @@
+{
+  "verified_commits": {
+    "kernel_performance_freeze":"0f6b7159750f75f1eb092df75a3c6907a1609005",
+    "publication_triage":"37df4b72d0d9e8f5d65cc287b4e3cf942c9bd5f1",
+    "artifact_provenance_fix":"9ea8012a8c8aa2a2243cd9bfbc63d6034dc57f8b",
+    "kernel_correctness":"9e159b75e9c3e80ec2750096cbc503e7d19bc734"
+  },
+  "performance_raw_sha256":"7a940a166115ecf1e2d00383218b9b08fc4e42a231ceace813da5e141927e99f",
+  "publication_manifest_sha256":"ec0120298bc8b27af8a86ce9c6ec63b6f024cd36b2089d51d4bb9fdfc5c89ebb"
+}

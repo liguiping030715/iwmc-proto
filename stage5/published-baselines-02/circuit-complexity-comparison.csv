@@ -1,0 +1,3 @@
+route,predicate,degree,degree_depth_lower_bound,implemented_depth,implemented_ctct,status
+JointPoly-D5,"joint simplex q(x,y)",10,4,5,30,frozen
+Range-Optimized-Separate,P_cov(V)*P_agr(T),37,6,,,plaintext_only

@@ -1,0 +1,9 @@
+{
+  "field_prime": 193,
+  "states_tested": 66,
+  "separate_matches_joint": true,
+  "finite_field_wrap": false,
+  "P_cov_degree": 10,
+  "P_agr_degree": 37,
+  "status": "PASS"
+}

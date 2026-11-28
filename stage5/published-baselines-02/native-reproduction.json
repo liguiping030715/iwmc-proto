@@ -1,0 +1,14 @@
+{
+  "artifact": "https://github.com/iliailia/comparison-circuit-over-fq",
+  "commit": "bc48a9101278997f0847b6ace59c8f3b83884dc0",
+  "backend": "frozen HElib 2.3.0 overlay",
+  "author_source_modified": false,
+  "runs": [
+    {"route":"B","p":7,"d":2,"m":300,"q_bits_requested":90,"l":3,"status":"FAIL","reason":"final decrypt rejects excess noise; final capacity -159"},
+    {"route":"U","p":7,"d":2,"m":300,"q_bits_requested":120,"l":3,"status":"PASS","final_capacity_bits":19,"security_estimate_bits":0,"label":"Author-Implementation / Reparameterized"},
+    {"route":"B","p":7,"d":2,"m":300,"q_bits_requested":120,"l":3,"status":"PASS","final_capacity_bits":19,"security_estimate_bits":0,"label":"Author-Implementation / Reparameterized"},
+    {"route":"U","p":193,"d":1,"m":21845,"q_bits_requested":300,"l":1,"status":"PASS","slots":1024,"security_estimate_bits":130.345,"final_capacity_bits":57,"label":"Native U compatibility check, not IWMC adaptation"},
+    {"route":"B","p":193,"d":1,"m":21845,"q_bits_requested":300,"l":1,"status":"FAIL","reason":"source throws Bivariate circuit is not implemented for p > 31"}
+  ],
+  "conclusion": "Only U is directly executable in the shared p=193 Context. No author route has yet been mapped to the joint IWMC function."
+}
