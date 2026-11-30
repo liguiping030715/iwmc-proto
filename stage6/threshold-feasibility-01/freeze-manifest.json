@@ -1,0 +1,17 @@
+{
+  "commits": {
+    "0f6b715": "0f6b7159750f75f1eb092df75a3c6907a1609005",
+    "4faba8b6e5ecbe5a875185aae3a85cf07f44e3cf": "4faba8b6e5ecbe5a875185aae3a85cf07f44e3cf",
+    "6be4316": "6be4316d46138c13a4e21ccf5c931ac414a00a08",
+    "9e159b75e9c3e80ec2750096cbc503e7d19bc734": "9e159b75e9c3e80ec2750096cbc503e7d19bc734"
+  },
+  "file_sha256": {
+    "stage5/certbgv-kernel-04/independent-numeric-certificate.json": "8f943e26591b0a4876f5e6184fb1cb6ba5c9611bb3eb107b0124bcf31260a69c",
+    "stage5/certbgv-kernel-04/stage6-arithmetic-interface.md": "9407bf443a12ff4f76fcf303a63c448cdb6fad668bb3e6961741be0a8359e496",
+    "stage5/generalized-depth-optimality-01/VERDICT.md": "bd1c469b19231daa2e5ef1ec1fc66417877121f82f2aacbfbfe0e6c46c2129b0"
+  },
+  "protected_untracked_paths": [
+    "stage5/published-baselines-02/source/persistent-base.cpp",
+    "stage5/published-baselines-02/source/persistent-benchmark-harness.cpp"
+  ]
+}
