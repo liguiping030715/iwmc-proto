@@ -1,0 +1,17 @@
+{
+  "status": "EXECUTED_360_STATE_PASS",
+  "factor_policy": "canonical public intFactor 1 before/after every primitive",
+  "normal_prime_target_by_decision_depth": {
+    "0": "[6..11]",
+    "1": "[6..10]",
+    "2": "[6..9]",
+    "3": "[6..8]",
+    "4": "[6..7]"
+  },
+  "forbidden_dynamic_calls": [
+    "Ctxt::multiplyBy",
+    "native factor optimization",
+    "naturalPrimeSet",
+    "commonPrimeSet"
+  ]
+}

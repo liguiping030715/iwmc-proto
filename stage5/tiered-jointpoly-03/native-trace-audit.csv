@@ -1,0 +1,8 @@
+field,result,evidence
+DAG-SHA256,638b9f03b48ef5f759841326df4a4f6b00eeae613e3d6c65e9771d50313d0c3b,circuit-dag.json
+independent-runs,3,native-trace-1.csv;native-trace-2.csv;native-trace-3.csv
+node-count,47,all three traces
+primeSet-stability,IDENTICAL,all 47 per-node values agree
+intFactor-stability,IDENTICAL,all 47 per-node values agree
+bitCapacity-stability,INPUT-RANDOMNESS-SENSITIVE,small 1-bit variation; never used as a schedule decision
+native-schedule-status,CANDIDATE-ONLY,stock HElib operations may still use hidden dynamic alignment

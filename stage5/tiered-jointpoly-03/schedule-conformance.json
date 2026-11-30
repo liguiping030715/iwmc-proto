@@ -1,0 +1,7 @@
+{
+  "fixed_eager_360_state_execution": "PASS",
+  "fixed_lazy_360_state_execution": "PASS",
+  "dynamic_multiplyBy_used": false,
+  "factor_alignment": "explicit factorAlignFixed(1) before fixed tensor and in every linear merge",
+  "full_raw_fixed_execution": "NOT_RUN"
+}

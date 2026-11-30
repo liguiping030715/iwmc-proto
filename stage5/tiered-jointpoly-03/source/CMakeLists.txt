@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(tiered_fixed_eager CXX)
+find_package(helib CONFIG REQUIRED)
+set(CMAKE_CXX_STANDARD 17)
+add_executable(fixed_eager fixed-eager.cpp)
+target_link_libraries(fixed_eager PRIVATE helib)
+add_executable(fixed_lazy fixed-lazy.cpp)
+target_link_libraries(fixed_lazy PRIVATE helib)

@@ -1,0 +1,5 @@
+route,scope,ctct_multiplications,effective_relinearizations,status,evidence
+fixed-eager,direct encrypted tier states,29,29,PASS,fixed-eager.log
+fixed-lazy,direct encrypted tier states,29,26,PASS,fixed-lazy.log
+fixed-eager,raw ten-client full circuit,39,,NOT_RUN,requires fixed aggregation implementation
+fixed-lazy,raw ten-client full circuit,39,28,NOT_RUN,candidate only

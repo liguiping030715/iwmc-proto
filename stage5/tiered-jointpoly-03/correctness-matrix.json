@@ -1,0 +1,14 @@
+{
+  "fixed_eager": {
+    "direct_360_states": "PASS",
+    "raw_59049": "NOT_RUN"
+  },
+  "fixed_lazy": {
+    "direct_360_states": "PASS",
+    "raw_59049": "NOT_RUN"
+  },
+  "stock_reference": {
+    "raw_59049": "PASS",
+    "source": "../tiered-jointpoly-02/raw-correctness.json"
+  }
+}

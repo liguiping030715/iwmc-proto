@@ -1,0 +1,19 @@
+{
+  "status": "CANDIDATE_EXTRACTED_NOT_IMPLEMENTED",
+  "basis": {
+    "dag_sha256": "638b9f03b48ef5f759841326df4a4f6b00eeae613e3d6c65e9771d50313d0c3b",
+    "trace_runs": ["native-trace-1.csv", "native-trace-2.csv", "native-trace-3.csv"],
+    "stable_fields": ["primeSet", "intFactor"]
+  },
+  "candidate_final_state": {
+    "primeSet": [6, 7, 8, 9, 10, 12, 13],
+    "intFactor": 101
+  },
+  "required_before_status_can_change": [
+    "Every multiplication must call multiplyByFixed followed by reLinearizeFixed with its declared target set.",
+    "Every linear merge must explicitly modDown and factorAlign both operands before addFixed/subFixed.",
+    "The resulting trace must match the declared schedule without an HElib dynamic scheduling call.",
+    "A fresh integer universal-bound propagation and independent verifier must pass."
+  ],
+  "negative_control": "The all-top fixed prototype from Stage 5T-02 fails with too much noise and is retained unchanged."
+}

@@ -1,0 +1,4 @@
+{
+  "status": "UNVERIFIED",
+  "reason": "Concrete fixed Eager/Lazy execution is established for 360 encrypted tier states, but integer phase-bound propagation and its independent verifier have not yet been implemented for this new tiered DAG. Bit capacity and successful decryption are not used as a substitute."
+}

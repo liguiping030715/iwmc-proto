@@ -1,0 +1,14 @@
+{
+  "status": "EXECUTED_360_STATE_PASS",
+  "base": "fixed-eager-schedule.json",
+  "lazy_nodes": [
+    "Z0",
+    "Z1",
+    "Z2",
+    "Z3"
+  ],
+  "mechanism": "four compatible three-component products are addFixed-merged; one reLinearizeFixed follows the out linear combination",
+  "decision_ctct_multiplications": 29,
+  "decision_effective_relinearizations": 26,
+  "full_39_product_28_relinearization_claim": "NOT_RUN; raw tier aggregation has not yet been integrated into this executable"
+}

@@ -1,0 +1,893 @@
+{
+  "dag_sha256": "638b9f03b48ef5f759841326df4a4f6b00eeae613e3d6c65e9771d50313d0c3b",
+  "normal_prime_chain_rule": "depth d maps to public prefix ending at index 11-d",
+  "nodes": [
+    {
+      "outer_node": "one",
+      "outer_op": "const",
+      "depth": 0,
+      "input_normal_prime_level": 11,
+      "output_normal_prime_level": 11,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "addConstant",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "ax",
+      "outer_op": "input",
+      "depth": 0,
+      "input_normal_prime_level": 11,
+      "output_normal_prime_level": 11,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "addConstant",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "ay",
+      "outer_op": "input",
+      "depth": 0,
+      "input_normal_prime_level": 11,
+      "output_normal_prime_level": 11,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "addConstant",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "a20",
+      "outer_op": "mul",
+      "depth": 1,
+      "input_normal_prime_level": 10,
+      "output_normal_prime_level": 10,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "a11",
+      "outer_op": "mul",
+      "depth": 1,
+      "input_normal_prime_level": 10,
+      "output_normal_prime_level": 10,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "a30",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "a21",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "a12",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "bx",
+      "outer_op": "input",
+      "depth": 0,
+      "input_normal_prime_level": 11,
+      "output_normal_prime_level": 11,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "addConstant",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "by",
+      "outer_op": "input",
+      "depth": 0,
+      "input_normal_prime_level": 11,
+      "output_normal_prime_level": 11,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "addConstant",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b02",
+      "outer_op": "mul",
+      "depth": 1,
+      "input_normal_prime_level": 10,
+      "output_normal_prime_level": 10,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b11",
+      "outer_op": "mul",
+      "depth": 1,
+      "input_normal_prime_level": 10,
+      "output_normal_prime_level": 10,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b20",
+      "outer_op": "mul",
+      "depth": 1,
+      "input_normal_prime_level": 10,
+      "output_normal_prime_level": 10,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b03",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b12",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b21",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b30",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b04",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b13",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b22",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b31",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "b40",
+      "outer_op": "mul",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "U0",
+      "outer_op": "lin",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "H0_40",
+      "outer_op": "lin",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "T0_40",
+      "outer_op": "mul",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "H0_22",
+      "outer_op": "lin",
+      "depth": 1,
+      "input_normal_prime_level": 10,
+      "output_normal_prime_level": 10,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "T0_22",
+      "outer_op": "mul",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "V0",
+      "outer_op": "lin",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "Z0",
+      "outer_op": "mul",
+      "depth": 4,
+      "input_normal_prime_level": 7,
+      "output_normal_prime_level": 7,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 3,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "U1",
+      "outer_op": "lin",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "H1_40",
+      "outer_op": "lin",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "T1_40",
+      "outer_op": "mul",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "H1_22",
+      "outer_op": "lin",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "T1_22",
+      "outer_op": "mul",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "H1_04",
+      "outer_op": "lin",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "T1_04",
+      "outer_op": "mul",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "V1",
+      "outer_op": "lin",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "Z1",
+      "outer_op": "mul",
+      "depth": 4,
+      "input_normal_prime_level": 7,
+      "output_normal_prime_level": 7,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 3,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "U2",
+      "outer_op": "lin",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "H2_40",
+      "outer_op": "lin",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "T2_40",
+      "outer_op": "mul",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "H2_22",
+      "outer_op": "lin",
+      "depth": 0,
+      "input_normal_prime_level": 11,
+      "output_normal_prime_level": 11,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "T2_22",
+      "outer_op": "mul",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "V2",
+      "outer_op": "lin",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "Z2",
+      "outer_op": "mul",
+      "depth": 4,
+      "input_normal_prime_level": 7,
+      "output_normal_prime_level": 7,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 3,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "U3",
+      "outer_op": "lin",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "H3_04",
+      "outer_op": "lin",
+      "depth": 2,
+      "input_normal_prime_level": 9,
+      "output_normal_prime_level": 9,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "T3_04",
+      "outer_op": "mul",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "V3",
+      "outer_op": "lin",
+      "depth": 3,
+      "input_normal_prime_level": 8,
+      "output_normal_prime_level": 8,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    },
+    {
+      "outer_node": "Z3",
+      "outer_op": "mul",
+      "depth": 4,
+      "input_normal_prime_level": 7,
+      "output_normal_prime_level": 7,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 3,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "multiplyByFixed",
+        "reLinearizeFixed",
+        "factorAlignFixed"
+      ]
+    },
+    {
+      "outer_node": "out",
+      "outer_op": "lin",
+      "depth": 4,
+      "input_normal_prime_level": 7,
+      "output_normal_prime_level": 7,
+      "factor_before_tensor": 1,
+      "factor_after_operation": 1,
+      "components_after_eager": 2,
+      "components_after_lazy": 2,
+      "primitive_sequence": [
+        "modDownFixed",
+        "factorAlignFixed",
+        "scalarMulFixed",
+        "addFixed"
+      ]
+    }
+  ],
+  "lazy_exception": "Z0..Z3 use multiplyByFixed without immediate relinearization; the final out sum is relinearized once."
+}
