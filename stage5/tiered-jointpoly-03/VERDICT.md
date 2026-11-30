@@ -4,8 +4,8 @@
 - `FULL-EAGER-CORRECTNESS`: **PASS**.
 - `FULL-LAZY-CORRECTNESS`: **PASS**.
 - `ACTUAL-OPERATION-LEDGER`: **PASS** — 39/39 Eager and 39/28 Lazy.
-- `EAGER-UNIVERSAL`, `LAZY-UNIVERSAL`: **UNVERIFIED**; no numerical certificate is claimed.
-- `INDEPENDENT-CERTIFICATE-AUDIT`: **PASS (fail-closed carrier)**.
+- `EAGER-UNIVERSAL`, `LAZY-UNIVERSAL`: **VACUOUS** under the inherited conservative fresh/setup bounds; both fail an exact integer `6A<Q` check.
+- `INDEPENDENT-CERTIFICATE-AUDIT`: **PARTIAL** — an exact integer checker confirms the emitted carriers are vacuous, but a fully separate propagation implementation remains outstanding.
 - `MATCHED-PERFORMANCE`: **NOT-RUN**.
 - `THRESHOLD-ARITHMETIC-INTERFACE`: **INCOMPLETE**.
 

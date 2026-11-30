@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "carrier-integrity checks only; no positive universal certificate exists",
+  "cases": {
+    "eager_inflate_A": {
+      "rejected": true
+    },
+    "eager_wrong_Q": {
+      "rejected": true
+    },
+    "eager_wrong_parts": {
+      "rejected": true
+    },
+    "eager_wrong_dependency": {
+      "rejected": true
+    },
+    "lazy_inflate_A": {
+      "rejected": true
+    },
+    "lazy_wrong_Q": {
+      "rejected": true
+    },
+    "lazy_wrong_parts": {
+      "rejected": true
+    },
+    "lazy_wrong_dependency": {
+      "rejected": true
+    }
+  }
+}

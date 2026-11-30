@@ -1,0 +1,2 @@
+comparison,status,reason
+fixed-lazy_vs_fixed-eager,NOT_RUN,correctness-run timings are excluded from formal benchmark

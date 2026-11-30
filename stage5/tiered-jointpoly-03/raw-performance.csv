@@ -1,0 +1,3 @@
+route,status,reason
+eager,NOT_RUN,formal 10-trial paired benchmark not executed
+lazy,NOT_RUN,formal 10-trial paired benchmark not executed
