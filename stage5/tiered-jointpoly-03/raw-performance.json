@@ -1,0 +1,4 @@
+{
+  "status": "NOT_RUN",
+  "reason": "Formal performance harness with 10 randomized paired trials is not yet executed; timings in full-operation-ledger.csv are correctness-run wall times only."
+}

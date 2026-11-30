@@ -1,0 +1,3 @@
+route,scope,ctct_multiplications,effective_relinearizations,aggregation_relinearizations,decision_relinearizations,raw_inputs,status,wall,peak_rss_mib
+fixed-eager,full-ten-client,39,39,10,29,59049,PASS,5:48.54,343.641
+fixed-lazy,full-ten-client,39,28,2,26,59049,PASS,5:10.43,345.711

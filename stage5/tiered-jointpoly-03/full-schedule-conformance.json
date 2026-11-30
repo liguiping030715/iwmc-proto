@@ -1,0 +1,7 @@
+{
+  "full_eager": "PASS",
+  "full_lazy": "PASS",
+  "all_ops_fixed_api": true,
+  "dynamic_multiplyBy": false,
+  "full_input_transition": "top [6..11], factor 1 -> direct fixed decision entry"
+}

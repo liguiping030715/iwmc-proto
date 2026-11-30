@@ -1,0 +1,19 @@
+{
+  "fixed_eager": {
+    "single_state": "PASS",
+    "tiered_360": "PASS",
+    "raw_59049": "PASS",
+    "log": "full-fixed-eager.log"
+  },
+  "fixed_lazy": {
+    "single_state": "PASS",
+    "tiered_360": "PASS",
+    "raw_59049": "PASS",
+    "log": "full-fixed-lazy.log"
+  },
+  "negative_cases": {
+    "invalid_primeSet": "not_rerun_in_full_input_harness",
+    "invalid_intFactor": "not_rerun_in_full_input_harness",
+    "invalid_structure": "not_rerun_in_full_input_harness"
+  }
+}

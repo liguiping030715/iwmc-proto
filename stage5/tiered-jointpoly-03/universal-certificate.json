@@ -1,4 +1,10 @@
 {
   "status": "UNVERIFIED",
-  "reason": "Concrete fixed Eager/Lazy execution is established for 360 encrypted tier states, but integer phase-bound propagation and its independent verifier have not yet been implemented for this new tiered DAG. Bit capacity and successful decryption are not used as a substitute."
+  "reason": "Concrete fixed Eager/Lazy execution is established for all 59049 raw ternary inputs, but integer phase-bound propagation and its independent verifier have not yet been instantiated for this new tiered DAG. Bit capacity and successful decryption are not used as a substitute.",
+  "missing_prerequisites": [
+    "Certified fresh-input witness and setup-error bounds for this p=193 tiered setup.",
+    "Exact per-operation key-switch and mod-down rounding bounds for the declared levels.",
+    "A three-component propagation rule for both tier-local and final lazy accumulators.",
+    "Independent integer recomputation of every Q_v, A_v, and Q_v-6A_v."
+  ]
 }
