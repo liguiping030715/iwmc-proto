@@ -1,0 +1,6 @@
+{
+  "real_verify_v3_tests_run": false,
+  "reason": "No mathematical repair was established; Gate H8-6 is intentionally not entered.",
+  "toy_projection_kernel": "FOUND_IN_SMALL_MODEL_ONLY",
+  "frozen_protocol_counterexample": "NOT_FOUND_AND_NOT_CLAIMED_ABSENT"
+}

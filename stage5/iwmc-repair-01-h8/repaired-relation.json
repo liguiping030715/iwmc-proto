@@ -1,0 +1,11 @@
+{
+  "status": "NO_PROTOCOL_CHANGE",
+  "safe_repair_order": [
+    "prove deterministic legal-witness uniqueness from the full RNS relation",
+    "or give an exact ROM reduction to a standard MSIS/SIS assumption",
+    "or redesign as commit-witness-then-sample-independent-projection with a new full proof",
+    "or add independent/full-RNS constraints and re-prove ZK, extraction, and noise bounds"
+  ],
+  "current_candidate": null,
+  "reason": "No option above has a completed proof in this audit."
+}

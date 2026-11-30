@@ -1,0 +1,96 @@
+{
+  "model": {
+    "ring": "Z_17[X]/(X^3-1)",
+    "n": 3,
+    "t": 2,
+    "pk": [
+      3,
+      5,
+      7
+    ],
+    "projection_rows": [
+      [
+        1,
+        4,
+        9
+      ],
+      [
+        2,
+        7,
+        6
+      ]
+    ],
+    "witness_coefficients": [
+      -1,
+      0,
+      1
+    ]
+  },
+  "enumerated_witnesses": 729,
+  "hits": [
+    {
+      "r": [
+        -1,
+        0,
+        1
+      ],
+      "e": [
+        1,
+        1,
+        -1
+      ],
+      "residual": [
+        4,
+        4,
+        11
+      ],
+      "projection": [
+        0,
+        0
+      ]
+    },
+    {
+      "r": [
+        0,
+        0,
+        -1
+      ],
+      "e": [
+        0,
+        1,
+        1
+      ],
+      "residual": [
+        12,
+        12,
+        16
+      ],
+      "projection": [
+        0,
+        0
+      ]
+    },
+    {
+      "r": [
+        0,
+        0,
+        1
+      ],
+      "e": [
+        0,
+        -1,
+        -1
+      ],
+      "residual": [
+        5,
+        5,
+        1
+      ],
+      "projection": [
+        0,
+        0
+      ]
+    }
+  ],
+  "interpretation": "TOY_PROJECTION_KERNEL_ONLY; does not satisfy frozen RNS, SIMD, L2, A1, or LaZer constraints."
+}
