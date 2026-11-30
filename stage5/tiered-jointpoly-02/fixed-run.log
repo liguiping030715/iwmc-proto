@@ -1,0 +1,26 @@
+terminate called after throwing an instance of 'helib::LogicError'
+  what():  Decrypting with too much noise
+Command terminated by signal 6
+	Command being timed: "stage5/tiered-jointpoly-02/build/tiered_fixed"
+	User time (seconds): 7.37
+	System time (seconds): 0.42
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 355368
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 22
+	Minor (reclaiming a frame) page faults: 300022
+	Voluntary context switches: 17
+	Involuntary context switches: 14
+	Swaps: 0
+	File system inputs: 3784
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

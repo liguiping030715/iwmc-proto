@@ -1,0 +1,5 @@
+route,scope,tensor_products,explicit_relinearize_calls,effective_relinearizations,status,evidence
+stock-native,raw 10-client aggregation plus D5-39,39,0,39,PASS,Ctxt::multiplyBy invokes reLinearize; raw-run.log
+fixed-top-prototype,D5-39 direct tier-state input,29,29,29,FAIL,fixed-run.log: too much noise
+tiered-eager,not yet scheduled,,,,NOT_RUN,requires fixed-level schedule
+tiered-lazy,not yet scheduled,,,,NOT_RUN,requires fixed-level schedule

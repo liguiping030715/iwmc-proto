@@ -1,0 +1,21 @@
+{
+  "all_correct": true,
+  "dag_sha256": "638b9f03b48ef5f759841326df4a4f6b00eeae613e3d6c65e9771d50313d0c3b",
+  "decision_depth": 4,
+  "decision_mul": 29,
+  "ledger": {
+    "aggregation_depth": 1,
+    "aggregation_mul": 10,
+    "cross_tier_mul": 4,
+    "decision_depth": 4,
+    "decision_mul": 29,
+    "full_depth": 5,
+    "full_mul": 39,
+    "tier1_mul": 5,
+    "tier2_basis_mul": 12,
+    "tier2_block_mul": 8
+  },
+  "nodes": 51,
+  "raw_inputs": 59049,
+  "tier_states": 360
+}

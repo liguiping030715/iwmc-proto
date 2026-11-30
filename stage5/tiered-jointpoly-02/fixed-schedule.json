@@ -1,0 +1,6 @@
+{
+  "status": "UNRESOLVED",
+  "input": "native-dag-trace.csv",
+  "reason": "A fixed-top implementation failed. Native trace supplies per-node post-operation prime sets and correction factors, but does not itself prove a public fixed-level schedule.",
+  "forbidden_conclusion": "No universal CertBGV certificate is claimed."
+}

@@ -1,0 +1,5 @@
+{
+  "status": "NOT_ESTABLISHED",
+  "reason": "The equal-weight D5 certificate cannot be reused. The tiered circuit requires a separately derived fixed-level schedule and integer bound propagation.",
+  "fixed_top_counterexample": "The explicit fixed-top prototype reaches HElib's too-much-noise guard before final decryption."
+}
