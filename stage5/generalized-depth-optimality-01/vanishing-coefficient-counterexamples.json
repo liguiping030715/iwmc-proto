@@ -1,0 +1,24 @@
+{
+  "count": 1,
+  "examples": [
+    {
+      "parameters": {
+        "K": 64,
+        "c": 1,
+        "a": 1,
+        "b": 2,
+        "p": 257
+      },
+      "top_coefficient": 0,
+      "exact_lower_coefficient_scan": {
+        "raw_degree": 127,
+        "witness": {
+          "r_linear": 1,
+          "s_quadratic": 63,
+          "coefficient": 172
+        }
+      }
+    }
+  ],
+  "interpretation": "Top-coefficient vanishing disproves an unconditional 2K claim; lower coefficients are scanned exactly."
+}

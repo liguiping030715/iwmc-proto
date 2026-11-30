@@ -1,0 +1,12 @@
+{
+  "K": 10,
+  "p": 193,
+  "coverage": 5,
+  "a": 3,
+  "b": 4,
+  "raw_inputs": 59049,
+  "top_coefficient": 142,
+  "minimum_raw_degree": 20,
+  "raw_depth_lower_bound": 5,
+  "status": "PASS_FINITE_INSTANCE"
+}

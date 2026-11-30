@@ -1,0 +1,75 @@
+{
+  "frozen_newton_nonzero_terms": 27,
+  "all_66_states_verified": true,
+  "zero_top_case": {
+    "parameters": [
+      64,
+      1,
+      1,
+      2,
+      257
+    ],
+    "exact_degree": 127,
+    "witness": {
+      "r_linear": 1,
+      "s_quadratic": 63,
+      "coefficient": 172
+    }
+  },
+  "weighted_cases": [
+    {
+      "weights": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "gcd": 4,
+      "total_weight": 40,
+      "coverage_threshold": 20,
+      "reachable_joint_states": 66
+    },
+    {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        2,
+        2
+      ],
+      "gcd": 1,
+      "total_weight": 40,
+      "coverage_threshold": 20,
+      "reachable_joint_states": 858
+    },
+    {
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        31
+      ],
+      "gcd": 1,
+      "total_weight": 40,
+      "coverage_threshold": 20,
+      "reachable_joint_states": 165
+    }
+  ]
+}

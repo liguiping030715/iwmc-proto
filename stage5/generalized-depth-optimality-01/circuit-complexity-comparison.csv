@@ -1,0 +1,7 @@
+candidate,domain,degree,depth_lb,construction_depth,ctct_multiplications,scope
+Frozen JointPoly-D5,K=10 simplex,10,4,4,20,frozen verified DAG
+Triangular Newton,K=10 simplex,10,4,at most 4,not minimized,27 terms; all 66 states
+Shared-power monomial,K=10 simplex,10,4,at most 4,not minimized,same polynomial
+Range-optimized Separate,K=10 simplex,37,6,at least 7,not benchmarked,separate AND
+IZ21-U and MMN23,same legal domain,comparison representation,not inferred,method dependent,not evaluated,no cross-model claim
+MMNFN24 SIMD,same legal domain,can use degree-10 Q,4,evaluator dependent,not evaluated,construction distinct from evaluator
