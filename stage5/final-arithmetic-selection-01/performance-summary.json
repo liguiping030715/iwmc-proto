@@ -1,0 +1,19 @@
+{
+  "iwmc_msb": {
+    "trials": 10,
+    "median_ms": 4049.825,
+    "mean_ms": 4005.6639999999998,
+    "min_ms": 3811.03,
+    "max_ms": 4160.43,
+    "all_correct": true
+  },
+  "tiered_d5_39_fixed_lazy": {
+    "trials": 10,
+    "median_ms": 4421.35,
+    "mean_ms": 4462.647,
+    "min_ms": 4240.88,
+    "max_ms": 4652.07,
+    "all_correct": true
+  },
+  "tiered_over_msb_median_ratio": 1.0917385319118729
+}

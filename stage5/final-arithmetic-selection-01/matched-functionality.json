@@ -1,0 +1,11 @@
+{
+  "status": "FROZEN",
+  "institutions": 10,
+  "weights": [5, 5, 5, 1, 1, 1, 1, 1, 1, 1],
+  "total_weight": 22,
+  "coverage_threshold": 11,
+  "agreement": {"positive_weight_at_least_three_times_negative_weight": true},
+  "input_domain": [-1, 0, 1],
+  "output": "one encrypted joint-decision bit per SIMD slot",
+  "equation": "[H+N >= 11] AND [H - 3N >= 0]"
+}

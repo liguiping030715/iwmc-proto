@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(final_arithmetic_selection CXX)
+find_package(helib CONFIG REQUIRED)
+set(CMAKE_CXX_STANDARD 17)
+add_executable(tiered_msb_bench tiered_msb_bench.cpp)
+target_include_directories(tiered_msb_bench PRIVATE ../../..)
+target_link_libraries(tiered_msb_bench PRIVATE helib)

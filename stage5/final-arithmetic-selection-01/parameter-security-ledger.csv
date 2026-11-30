@@ -1,0 +1,5 @@
+route,plaintext_modulus,m,ring_dimension,slots,security_status,correctness_status,universal_certificate
+IWMC-MSB,2,21845,16384,1024,estimated_at_least_128_bits,measured_pass,not_a_CertBGV_certificate
+Tiered-D5-39-Fixed-Lazy,193,21845,16384,1024,estimated_at_least_128_bits,measured_pass,VACUOUS_frozen_result
+Global-Weighted-JointPoly,193,21845,16384,1024,pending_real_context_run,pending,pending
+Range-Optimized-Separate,193,21845,16384,1024,pending_real_context_run,pending,pending
