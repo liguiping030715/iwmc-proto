@@ -1,0 +1,21 @@
+{
+  "status": "VACUOUS",
+  "scope": "Stage 5T-03 bounded universal-certificate recovery",
+  "criterion": "exact Q - 6A > 0 at every necessary node",
+  "eager": {
+    "terminal": "out",
+    "log2_Q": "107.7849088371",
+    "log2_A": "234.1574472918",
+    "relative_margin_bits": "-128.9575009555"
+  },
+  "lazy": {
+    "terminal": "out_relin",
+    "log2_Q": "107.7849088371",
+    "log2_A": "240.7424097925",
+    "relative_margin_bits": "-135.5424634562",
+    "A_over_eager_A": "approximately 96"
+  },
+  "independent_propagation": "PASS: 109 primary Q/A nodes match",
+  "bounded_fixed_level_search": "0 positive candidates among 10 public level-offset candidates",
+  "execution_claim": "Only the already-frozen level-0 Eager/Lazy paths were executed; no new candidate is claimed executable."
+}

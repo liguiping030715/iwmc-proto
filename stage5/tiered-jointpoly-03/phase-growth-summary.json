@@ -1,0 +1,16 @@
+{
+  "routes": {
+    "eager": {
+      "first_negative_node": "T0_40",
+      "minimum_absolute_margin_node": "V1",
+      "maximum_amplification_node": "T0_40",
+      "terminal_node": "out"
+    },
+    "lazy": {
+      "first_negative_node": "T0_40",
+      "minimum_absolute_margin_node": "out_relin",
+      "maximum_amplification_node": "T0_40",
+      "terminal_node": "out_relin"
+    }
+  }
+}
