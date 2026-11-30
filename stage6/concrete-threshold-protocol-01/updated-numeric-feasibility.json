@@ -1,0 +1,15 @@
+{
+  "A_out": "23358512594556443285302630024956401",
+  "B_extra": "766142097633321200829000386423358507470081188025",
+  "Q_out": "4596852585800067356049569657199862860600636866561",
+  "canonical_norm_conversion": "UNVERIFIED: Stage6A did not derive a coefficient/canonical conversion for the newly proposed masks. No p multiplier or norm conversion may be inserted without a protocol-specific derivation.",
+  "lambda80_single_session_max_delta_l1_same_unit": "126747577924598433073913",
+  "log2_lambda80_single_session_max_delta_l1_same_unit": 76.74630436080515,
+  "log2_per_share_additive_budget": 155.74630436080514,
+  "n_example": 10,
+  "p_multiplier": "UNVERIFIED: a BGV share term normally carries a p-scaled error in the phase equation; whether B_sm denotes pre-p or post-p error must be fixed by the selected protocol.",
+  "per_share_additive_budget_same_unit": "76614209763332120082900038642335850747008118802",
+  "prior_reported_2pow106_7": "ERROR: not present in the Stage6A JSON and not derivable from its formula.",
+  "simple_same_unit_explanation": "log2((2*floor(B_extra/n)+1)/2^80)=76.746..., so it agrees with the simple approximately 2^76.746 calculation.",
+  "status": "CORRECTED_STAGE6A_UNITS_AUDIT"
+}
