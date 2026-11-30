@@ -1,0 +1,20 @@
+{
+  "status": "NOT_RUN",
+  "reason": "no regenerated exact-RNS LaZer parameters or proof implementation",
+  "layout_audit": {
+    "source_sha256": {
+      "generated_header": "f8e1fd1982b256105095f4633d68f7b60f438f4f003b9c1a925a082214975e90",
+      "live_params": "2f5bc28833cc1afd07462330c76d74ae5a4005653ffda3b4025e7e3d55113286"
+    },
+    "q_zk": 79228162514264337593543951101,
+    "degree": 64,
+    "existing_s1_polynomials": 800,
+    "projection_rows": 36,
+    "core_coefficients": 51200,
+    "rns_primes": 6,
+    "channels": 2,
+    "quotient_coefficients": 196608,
+    "minimum_polynomials_degree64": 3872,
+    "status": "PARAMETER_REGENERATION_REQUIRED"
+  }
+}
