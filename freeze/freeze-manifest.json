@@ -1,0 +1,116 @@
+{
+  "freeze_id": "iwmc-freeze-v0.1.0",
+  "version": "v0.1.0",
+  "frozen_at_local": "2026-11-30T21:27:35+08:00",
+  "frozen_at_utc": "2026-11-30T13:27:35+00:00",
+  "repository": "https://github.com/liguiping030715/iwmc-proto",
+  "immutability": "The four tags listed in refs[] are frozen: do not amend, move, force-push over, or delete them. Corrections are published as a new version on a new commit. The only exception is a demonstrated secret leak, which is revoked first and then re-published with a redaction note.",
+  "tag_semantics": {
+    "v0.1.0": "Points at the commit that adds freeze/ on top of main content commit 74213d5f47ce6072f986a78e6b434b91de9b2cef. No file outside freeze/ differs between the two commits.",
+    "research-*-v0.1.0": "Points directly at the content commit of that research branch."
+  },
+  "refs": [
+    {
+      "branch": "main",
+      "role": "Original IWMC protocol snapshot (Stage 1-4)",
+      "content_commit": "74213d5f47ce6072f986a78e6b434b91de9b2cef",
+      "tag": "v0.1.0",
+      "sums_file": "freeze/SHA256SUMS.main.txt",
+      "sums_sha256": "50a12f1e6aaaea3455ca800f6ce7f87aa0ee82e14ea883d8f87e3aca4d10d8e9",
+      "file_count": 25,
+      "bytes": 169731
+    },
+    {
+      "branch": "research/jointpoly-d5",
+      "role": "JointPoly-D5 / p=193 arithmetic study",
+      "content_commit": "79316098f4726274b0727b5a09bee68e80923971",
+      "tag": "research-jointpoly-d5-v0.1.0",
+      "sums_file": "freeze/SHA256SUMS.research-jointpoly-d5.txt",
+      "sums_sha256": "d16d21917c5b712afa9d083bf2af4f5c81c5942e77a13d0d564d628d2009a80c",
+      "file_count": 63,
+      "bytes": 307823
+    },
+    {
+      "branch": "research/certbgv",
+      "role": "CertBGV certificate and fixed-schedule audits",
+      "content_commit": "a5bf626afa7b1773bcc47420d22a52b11865cc50",
+      "tag": "research-certbgv-v0.1.0",
+      "sums_file": "freeze/SHA256SUMS.research-certbgv.txt",
+      "sums_sha256": "8a3ce3511d3ec046a3193c1e4d8c7e7e382a5ca63f5a8c9385b805f8746b8e4c",
+      "file_count": 181,
+      "bytes": 804063
+    },
+    {
+      "branch": "research/certbgv-kernel",
+      "role": "Fixed-arithmetic kernel, tiered D5, published baselines, Stage 6 interface",
+      "content_commit": "996a23454e9b5b6146c4e76184847912e1c8d81f",
+      "tag": "research-certbgv-kernel-v0.1.0",
+      "sums_file": "freeze/SHA256SUMS.research-certbgv-kernel.txt",
+      "sums_sha256": "df25e63a6bcb1758e9cee3673687a16bb7e6a5f1b48a4baf32572bbf6c48e9e6",
+      "file_count": 524,
+      "bytes": 1701804
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "HElib",
+      "url": "https://github.com/homenc/HElib",
+      "tag": "v2.3.0",
+      "commit": "3e337a66a91a92d49de6a9505340826b0eb71081",
+      "licence": "Apache-2.0",
+      "integration": "git submodule + local install prefix"
+    },
+    {
+      "name": "LaZer",
+      "url": "https://github.com/lazer-crypto/lazer",
+      "commit": "10eafeca4cd53ff4fc54193dce904dbd0026fefd",
+      "licence": "MIT",
+      "integration": "git submodule + patch + overlay"
+    },
+    {
+      "name": "labrador",
+      "url": "https://github.com/lattice-dogs/labrador",
+      "commit": "8b6626b26afd4c0162ddd089759d21d3d51bfbdf",
+      "integration": "nested LaZer submodule; SSH URL rewritten to HTTPS by scripts/bootstrap_deps.sh"
+    }
+  ],
+  "local_delta_sha256": {
+    "third_party/patches/lazer-iwmc.patch": "ac030e361fb9865c24d0ac10a78d0f1e2c6d7a79a26074d023a892de40f9ba5c",
+    "third_party/lazer-overlay/src/iwmc-proofio.inc": "f199b7f6e481c3aafa0ddb570c0d8d203abc1147267127a159040a1e127183aa",
+    "third_party/lazer-overlay/src/iwmc-selector.inc": "197a9fb2bba79d9406bd617b357505e2e81b7428424a1b7317465cda2b579361"
+  },
+  "excluded": [
+    "build directories (build/, *-build/, encoding-build/) and compiled probes",
+    "object files, static and shared libraries",
+    "secret keys, private witnesses, ciphertext fixtures, every *.bin research artefact",
+    "raw secret_key and RLWE-error trace integers (redacted)",
+    "credentials, tokens, shell history",
+    "iwmc-proof-targets/ and iwmc-bridge/ (large cipher/witness binaries, no ablation verdict)",
+    "backup files (*.bak)"
+  ],
+  "status_documents": [
+    "freeze/FREEZE.md",
+    "stage4/README.md",
+    "stage5/jointpoly-d5/README.md",
+    "stage5/jointpoly-d5/VERDICT.md",
+    "stage5/certbgv/README.md",
+    "stage5/certbgv-kernel/VERDICT.md",
+    "stage5/certbgv-kernel-02/VERDICT.md",
+    "stage5/certbgv-kernel-03/VERDICT.md",
+    "stage5/certbgv-kernel-03a/VERDICT.md",
+    "stage5/certbgv-kernel-03b/VERDICT.md",
+    "stage5/certbgv-kernel-04/VERDICT.md",
+    "stage5/tiered-jointpoly-01/VERDICT.md",
+    "stage5/tiered-jointpoly-02/VERDICT.md",
+    "stage5/tiered-jointpoly-03/VERDICT.md",
+    "stage5/tiered-jointpoly-04/VERDICT.md",
+    "stage5/published-baselines-02/VERDICT.md",
+    "stage5/final-arithmetic-selection-01/VERDICT.md",
+    "stage5/generalized-depth-optimality-01/VERDICT.md",
+    "stage5/iwmc-repair-01-h8/VERDICT.md",
+    "stage5/iwmc-repair-02-exact-rns/VERDICT.md",
+    "stage6/threshold-feasibility-01/VERDICT.md",
+    "stage6/concrete-threshold-protocol-01/VERDICT.md"
+  ],
+  "verification": "bash freeze/verify_freeze.sh"
+}
