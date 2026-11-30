@@ -1,0 +1,1 @@
+{"counterexample":{"tier_sizes":[3,7],"weights":[2,2,2,1,1,1,1,1,1,1],"coverage":5,"consensus":"1/2","matrix_rank":10,"meaning":"Low rank is not generic."},"boolean_degree_two_claim":{"status":"UNVERIFIED_GENERAL_THEOREM","note":"No claim is made until a full algebraic proof is supplied; this study does not rely on it."}}

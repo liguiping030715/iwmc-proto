@@ -1,0 +1,32 @@
+{
+  "kind": "machine-checkable algebraic low-rank plan",
+  "nodes": [
+    {
+      "id": "tier1_counts",
+      "op": "weighted ternary counts",
+      "depth": 0
+    },
+    {
+      "id": "tier2_counts",
+      "op": "ternary counts",
+      "depth": 0
+    },
+    {
+      "id": "row_selectors",
+      "op": "4 finite-field selectors over tier1 state",
+      "depth": "symbolic"
+    },
+    {
+      "id": "rank_terms",
+      "op": "4 selector-times-row-function products",
+      "depth": "symbolic"
+    },
+    {
+      "id": "sum",
+      "op": "add 4 products",
+      "depth": "symbolic"
+    }
+  ],
+  "correctness_domain": 360,
+  "optimization_status": "NOT_HE_COST_CERTIFIED"
+}

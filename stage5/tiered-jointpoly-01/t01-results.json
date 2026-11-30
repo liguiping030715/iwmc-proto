@@ -1,0 +1,28 @@
+{
+  "counterexample_rank": 10,
+  "effective_institutions": 10,
+  "global_degree": 22,
+  "global_slice_22_0": 88,
+  "global_weighted_states": 270,
+  "raw_degree": 20,
+  "raw_inputs": 59049,
+  "tier_matrix_rank": 4,
+  "tier_states": [
+    10,
+    36
+  ],
+  "tier_tensor_states": 360,
+  "top_coefficient": 176,
+  "weights": [
+    5,
+    5,
+    5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}

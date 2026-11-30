@@ -1,0 +1,7 @@
+stage,ctct_multiplications,depth,status
+tier1_reference,5,,reference upper bound only
+tier2_reference,33,,reference upper bound only
+cross_tier_reference,4,,reference upper bound only
+decision_reference,42,,not an optimized HE ledger
+full_reference,52,5,not an optimized HE ledger
+rank_factorization,4,symbolic,exact algebraic factorization; HE costs not derived

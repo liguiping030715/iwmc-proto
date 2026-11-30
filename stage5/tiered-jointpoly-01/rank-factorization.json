@@ -1,0 +1,58 @@
+{
+  "matrix_shape": [
+    10,
+    36
+  ],
+  "rank": 4,
+  "pivot_columns": [
+    0,
+    1,
+    28,
+    30
+  ],
+  "conditional_row_classes": [
+    [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6
+    ],
+    [
+      4
+    ],
+    [
+      7
+    ],
+    [
+      8
+    ],
+    [
+      9
+    ]
+  ],
+  "two_independent_decompositions": [
+    "row-condition deduplication plus selector",
+    "finite-field row reduction"
+  ],
+  "basis_rows": [
+    4,
+    7,
+    8,
+    9
+  ],
+  "exact_factorization_verified": true,
+  "tier1_newton_support_per_rank_coordinate": [
+    6,
+    3,
+    1,
+    1
+  ],
+  "tier2_newton_support_per_rank_coordinate": [
+    7,
+    34,
+    6,
+    3
+  ]
+}

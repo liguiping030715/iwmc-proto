@@ -1,0 +1,6 @@
+{
+  "raw_inputs": 59049,
+  "accepting_inputs": 8754,
+  "top_coefficient": 176,
+  "method": "independent direct ternary enumeration"
+}
