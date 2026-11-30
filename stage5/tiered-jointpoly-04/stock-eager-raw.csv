@@ -1,0 +1,11 @@
+route,trial,aggregation_ms,decision_ms,total_ms,ok
+stock-eager,0,1524.93,4924.41,6449.34,1
+stock-eager,1,1555.06,4928.15,6483.2,1
+stock-eager,2,1511.92,4897.09,6409.01,1
+stock-eager,3,1498.97,4929.13,6428.11,1
+stock-eager,4,1608.37,4994.58,6602.95,1
+stock-eager,5,1548.37,4906.31,6454.68,1
+stock-eager,6,1560.65,4815.9,6376.55,1
+stock-eager,7,1507.51,4955.96,6463.47,1
+stock-eager,8,1468.15,4977.58,6445.73,1
+stock-eager,9,1477.46,5087.61,6565.07,1

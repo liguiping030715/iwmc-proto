@@ -1,0 +1,11 @@
+route,trial,aggregation_ms,decision_ms,total_ms,ok
+fixed-eager,0,864.045,4644.63,5508.67,1
+fixed-eager,1,869.062,4562.44,5431.5,1
+fixed-eager,2,854.313,4711.69,5566.01,1
+fixed-eager,3,897.252,4656.49,5553.74,1
+fixed-eager,4,841.121,4684.35,5525.47,1
+fixed-eager,5,855.44,4693.33,5548.77,1
+fixed-eager,6,938.734,4834.98,5773.71,1
+fixed-eager,7,849.622,4802.97,5652.59,1
+fixed-eager,8,885.68,4648.52,5534.2,1
+fixed-eager,9,850.251,4809.71,5659.96,1

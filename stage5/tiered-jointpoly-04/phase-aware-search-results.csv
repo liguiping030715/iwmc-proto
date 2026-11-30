@@ -1,0 +1,8 @@
+candidate,kind,mul,depth,rank,function_check,phase_mode,terminal_A,terminal_margin,status
+D5-39-fixed-eager,frozen executable DAG,39,5,4,PASS(360),exact fixed-API,30790400854800230324744207558868962962305827161542621856550803855747200,-184742405128801381948465245353213777773555392921997268776895125456024319,VACUOUS
+D5-39-fixed-lazy,frozen executable DAG,39,5,4,PASS(360),exact fixed-API,2955878482060347029415788294790253761106797419104826412588789925051271712,-17735270892362082176494729768741522566640504944581700013170329852629171391,VACUOUS
+D5-39-lazy-no-final-align,output-factor hypothesis,39,5,4,inherits only,exact arithmetic lower variant,30790400854795281556414461404065143344862473115675275131133228385950747,-184742405128771689338486768424390860068895268646793188424389672637245601,VACUOUS; interface not yet legal
+Direct-monomial-reference,52-multiplication reference,52,5,n/a,NOT-CONSTRUCTED-HERE,no fixed DAG,,,NOT-CERTIFIABLE
+Conditional-row-dedup,10 row conditions,unfixed,unfixed,4,PASS(360 matrix),no fixed DAG,,,NOT-CERTIFIABLE
+Newton-rank-basis,rank-4 Newton factors,unfixed,unfixed,4,PASS(360 matrix),coefficient pre-screen,,,NOT-CERTIFIABLE
+rank-basis-transform-best-of-256,permutation/diagonal invertible basis,unfixed,unfixed,4,PASS(360),coefficient pre-screen only,,,NOT-CERTIFIABLE

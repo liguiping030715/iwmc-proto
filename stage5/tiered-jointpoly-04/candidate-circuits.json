@@ -1,0 +1,125 @@
+{
+  "p": 193,
+  "state_shape": [
+    10,
+    36
+  ],
+  "rank": 4,
+  "all_360_function_check": true,
+  "frozen_terminal": {
+    "Q": 279570047258462362409697678458881,
+    "eager_A": 30790400854800230324744207558868962962305827161542621856550803855747200,
+    "lazy_A": 2955878482060347029415788294790253761106797419104826412588789925051271712,
+    "lazy_no_final_align_A": 30790400854795281556414461404065143344862473115675275131133228385950747,
+    "max_recovered_bits": 6.584962500721156
+  },
+  "basis_search": {
+    "count": 256,
+    "all_exact_functional": true,
+    "best_proxy": {
+      "perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "diag": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "functional_360": true,
+      "tier1_proxy_l1": 17,
+      "tier2_proxy_l1": 131,
+      "product_proxy": 2227
+    },
+    "warning": "coefficient proxies are not canonical-norm or universal phase certificates"
+  },
+  "candidates": [
+    {
+      "candidate": "D5-39-fixed-eager",
+      "kind": "frozen executable DAG",
+      "mul": 39,
+      "depth": 5,
+      "rank": 4,
+      "function_check": "PASS(360)",
+      "phase_mode": "exact fixed-API",
+      "terminal_A": 30790400854800230324744207558868962962305827161542621856550803855747200,
+      "terminal_margin": -184742405128801381948465245353213777773555392921997268776895125456024319,
+      "status": "VACUOUS"
+    },
+    {
+      "candidate": "D5-39-fixed-lazy",
+      "kind": "frozen executable DAG",
+      "mul": 39,
+      "depth": 5,
+      "rank": 4,
+      "function_check": "PASS(360)",
+      "phase_mode": "exact fixed-API",
+      "terminal_A": 2955878482060347029415788294790253761106797419104826412588789925051271712,
+      "terminal_margin": -17735270892362082176494729768741522566640504944581700013170329852629171391,
+      "status": "VACUOUS"
+    },
+    {
+      "candidate": "D5-39-lazy-no-final-align",
+      "kind": "output-factor hypothesis",
+      "mul": 39,
+      "depth": 5,
+      "rank": 4,
+      "function_check": "inherits only",
+      "phase_mode": "exact arithmetic lower variant",
+      "terminal_A": 30790400854795281556414461404065143344862473115675275131133228385950747,
+      "terminal_margin": -184742405128771689338486768424390860068895268646793188424389672637245601,
+      "status": "VACUOUS; interface not yet legal"
+    },
+    {
+      "candidate": "Direct-monomial-reference",
+      "kind": "52-multiplication reference",
+      "mul": 52,
+      "depth": 5,
+      "rank": "n/a",
+      "function_check": "NOT-CONSTRUCTED-HERE",
+      "phase_mode": "no fixed DAG",
+      "terminal_A": "",
+      "terminal_margin": "",
+      "status": "NOT-CERTIFIABLE"
+    },
+    {
+      "candidate": "Conditional-row-dedup",
+      "kind": "10 row conditions",
+      "mul": "unfixed",
+      "depth": "unfixed",
+      "rank": 4,
+      "function_check": "PASS(360 matrix)",
+      "phase_mode": "no fixed DAG",
+      "terminal_A": "",
+      "terminal_margin": "",
+      "status": "NOT-CERTIFIABLE"
+    },
+    {
+      "candidate": "Newton-rank-basis",
+      "kind": "rank-4 Newton factors",
+      "mul": "unfixed",
+      "depth": "unfixed",
+      "rank": 4,
+      "function_check": "PASS(360 matrix)",
+      "phase_mode": "coefficient pre-screen",
+      "terminal_A": "",
+      "terminal_margin": "",
+      "status": "NOT-CERTIFIABLE"
+    },
+    {
+      "candidate": "rank-basis-transform-best-of-256",
+      "kind": "permutation/diagonal invertible basis",
+      "mul": "unfixed",
+      "depth": "unfixed",
+      "rank": 4,
+      "function_check": "PASS(360)",
+      "phase_mode": "coefficient pre-screen only",
+      "terminal_A": "",
+      "terminal_margin": "",
+      "status": "NOT-CERTIFIABLE"
+    }
+  ]
+}

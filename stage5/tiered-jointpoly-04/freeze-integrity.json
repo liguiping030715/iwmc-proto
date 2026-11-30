@@ -1,0 +1,9 @@
+{
+  "base_commit": "b9b38ec503129baaaa78b73424d9af5986642efb",
+  "frozen_inputs": {
+    "tiered_d5_39_dag_sha256": "638b9f03b48ef5f759841326df4a4f6b00eeae613e3d6c65e9771d50313d0c3b",
+    "eager_certificate_sha256": "ed254160bb625b0c114a5f6c704ff1a54066bc127c98a99ca1ab0117978d7245",
+    "lazy_certificate_sha256": "7a8105027a42f15912551c91baca445dc0e52a91027f35fecbbd9ee9b2a69b0d"
+  },
+  "write_boundary": "stage5/tiered-jointpoly-04 only"
+}
